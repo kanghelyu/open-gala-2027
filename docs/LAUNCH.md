@@ -6,8 +6,8 @@
 
 | 事项 | 地址 / 状态 |
 | --- | --- |
-| 公开仓库（交 PR 的地方） | <https://github.com/kanghelyu/open-gala-2027> |
-| 说明页（GitHub Pages） | <https://kanghelyu.github.io/open-gala-2027/> |
+| 公开仓库（交 PR 的地方） | <https://github.com/kanghelyu/open-gala-2027>（public；Issues 开启） |
+| 说明页（GitHub Pages，已上线） | <https://kanghelyu.org/open-gala-2027/>（账号自定义域名；`kanghelyu.github.io/open-gala-2027/` 自动跳转） |
 | 3 分钟征集说明片（Release 直链） | <https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4> |
 | Release v1.0.0 | <https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0> |
 | 征稿窗口 | 2026-12-20 至 **2027-01-09 23:59:59 +08**（含此秒） |
@@ -95,9 +95,17 @@
 
 ## 5. 发布验证与已知限制
 
-- **[发布验证记录 — 发布后据实补齐]**：GitHub 仓库推送、Release 资产大小/SHA-256/URL 实测、Pages 部署与站点访问、Actions 工作流手动运行与定时任务预检结果、本地测试结果，详见下文补记及 Release 页面。
 - **视频质检**：开头和结尾关键句（4 小时、120 个有效投稿、最多 40 个节目、仓库地址）经独立 Whisper 转写核对；数字英文读法（2027、GitHub、PR、4 小时）由官方前端音素检查及强模型 ASR 核对。全文 Whisper 在曼波口音下仍会误听个别同音/近音词（例如把“交表”听成“脚表”、“审核”听成“神核”）；已按原稿做字幕，关键事实以文稿和画面为准。未做真人盲听，不声称听感完美。
 - **画面质检**：逐场联系表、逐帧故事板与关键帧人工检查，修复了字幕拥挤、重叠和字号过小；最终画面版式与字幕通过。无外部素材授权争议，无真人肖像、无未成年人素材、无央视素材。
 - **自动化现实边界**：仓库里的离线测试覆盖校验/分类/冻结/账本；上线后仍需人工看真实 PR、评审、联络与播控。只有到 2027-03-01 发布正式节目单时，才知道最终时长能否达到 4:00:00。
+
+### 5.1 发布验证记录（2026-12-20 23:43 +08 实测）
+
+- **本地测试**：`python -m unittest discover -s tests -q` → `Ran 62 tests ... / OK`（约 0.17s）；`compileall`、`node --check site/assets/app.js` 通过；`python scripts/audit_frozen.py --output-dir .` 输出“尚未冻结，本次定时运行不做任何修改”。62 项包含对 PR 文件名 Markdown/HTML 注入可信 Step Summary 的回归测试。**尚无外部真实 PR，`validate-pr` 的首次 live 运行仍待真实投稿验证。**
+- **仓库首发**：`kanghelyu/open-gala-2027` 为公开仓库，默认分支 `main`，已启用 Issues（Wiki、Discussions 关闭），`allow_auto_merge=false`；2026-12-20 23:37 +08 推送根提交 `933a46f`（`feat: launch open-gala-2027 call and film`）。仓库主页已设为说明页地址；此次推送后 `docs/`、README 与站点上线记录为紧随其后的文档提交。仓库默认 workflow 权限为 read-only；为让 `scheduled-review` 将来能推送冻结产物，已将默认 workflow 权限设为 write、禁止其批准 PR 审查，三个 workflow 内仍各自声明最小权限。**`main` 尚未配置 branch protection，是待办。**
+- **Release v1.0.0**：通过 `gh release create v1.0.0 --latest` 发布，含 `open-gala-2027-call.mp4`（14,047,885 字节）、`open-gala-2027-poster.jpg`（175,839 字节）与 `SHA256SUMS.txt`；Release 页 <https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0>。用 `curl -L` 从公开 Release URL 下载完整 MP4 后实测 SHA-256 = `2ede7b05403eb58a647d361222843a50b39560fb94d77390aaa1028a3403d05f`，与本地成片一致。海报 SHA-256 = `fd36d713b77704f44ec5c719c12ec0a0871ebae0326e0651fb1403ba9db1e59c`。
+- **GitHub Pages**：通过 REST `POST repos/kanghelyu/open-gala-2027/pages` 设置 `build_type=workflow`。首次 push 触发的 `Deploy static site to GitHub Pages` run **50644898992** `completed/success`（18s，Build 与 Deploy 均成功）。账号已配置自定义域名，Pages API 返回 `html_url=https://kanghelyu.org/open-gala-2027/`，证书已 approved；`https://kanghelyu.org/open-gala-2027/` 与跟随重定向后的 `https://kanghelyu.github.io/open-gala-2027/` 均返回 HTTP 200，首页、海报、`app.js`、raw `queue.json` 可访问。canonical、Open Graph、README 与文档已对该实际地址对齐；本记录的文档提交会再触发一次 Pages 部署。
+- **Actions 预检**：手动 `gh workflow run scheduled-review.yml --ref main`，run **50645202955**（`workflow_dispatch`，head `933a46f`）`completed/success`，9 个步骤全部 success；“Freeze intake (idempotent; no-op before deadline; never overwrites)”成功，截止前未产生冻结文件或提交；日志提示 Node 20 actions 被 GitHub 强制以 Node 24 运行（`actions/checkout`、`actions/setup-python` 弃用警告，不影响本次成功，后续维护可升级 pinned 版本）。**真实 cron 首次触发与按 `created_at` 截止线冻结仍须在 2027-01-10 09:00 +08 后确认；如延迟/失败需手动 dispatch。** 另在本会话设置了 2027-01-10 09:05 +08 的审核启动检查提醒，只作人工辅助，不是仓库的自动审核依赖。
+- **尚未完成/不可吹的部分**：分支保护、正式招募 3+1 评委与权利/播出团队、真实 PR 的 live 校验、2027-01-10 的实际定时冻结、4 小时节目与 2027-04-01 的放映都还没发生；本页只记录已测到的事实。
 
 > 一句话：**四小时怎么凑齐？公开收，按时封，认真评，每秒算明白。剩下的，就差你那道菜。**

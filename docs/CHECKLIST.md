@@ -1,7 +1,9 @@
 # 执行清单 · CHECKLIST
 
-> 这份清单把 [PLAN.md](PLAN.md) 的原则变成可勾选的动作。适用版本：v1.0（2026-12-20 起草）。
+> 这份清单把 [PLAN.md](PLAN.md) 的原则变成可勾选的动作。适用版本：v1.0（2026-12-20 起草；首次上线后更新）。
 > 当前阶段：**征稿中（2026-12-20 起，至 2027-01-09 23:59:59 +08 截止）**。勾选框是待办模板，不代表已经完成。
+>
+> **上线补记（2026-12-20 23:43 +08）**：公开仓库、Release v1.0.0 说明片与 GitHub Pages 已上线；`pages` 随首次 push 部署成功（run 50644898992），`scheduled-review` 手动预检成功（run 50645202955，截止前 no-op）。下面已勾选项只表示有实测证据的步骤，**不代表团队、评委、播出或正式评审已经完成**。
 
 ## 0. 先确认角色与底线
 
@@ -15,11 +17,11 @@
 
 ## 1. 即刻（12/20–12/24）：把机器和门面开起来
 
-- [ ] 在 GitHub 仓库设置中启用 **Issues**、**Actions**、**Pages**（Pages 来源优先选 “GitHub Actions”，与 [.github/workflows/pages.yml](../.github/workflows/pages.yml) 对应）；关闭自动合并（Settings → General → 不启用 auto-merge；不添加 automerge 工作流）。
-- [ ] 确认默认分支保护：至少禁止 force-push/删除 `main`；组织者之外不直接 push；投稿只走 PR。不要把投稿 PR 标成“已合并”。
-- [ ] 在 Actions 页面手动运行一次 `validate-pr` / `pages` 验证工作流可用；首次启用 Pages 后访问 <https://kanghelyu.github.io/open-gala-2027/>，核对资源、CTA 与倒计时；**部署前不得对外称站点已上线**。
-- [ ] 用测试账号或自己的 fork 开一个真实草稿 PR，验证：`validate-pr.yml` 从 base 分支运行、只读 token 能读取 PR 文件、坏表单会变红并写明原因；不要把测试稿留在 `submissions/`。
-- [ ] 确认 `scheduled-review.yml` 在 `main` 上启用；记录下一次计划运行（cron `0 1 * * *`，即北京时间 09:00）并知道可在 Actions 页 `Run workflow` 手动触发。
+- [x] 在 GitHub 仓库设置中启用 **Issues**、**Actions**、**Pages**（Pages 用 GitHub Actions 部署，与 [.github/workflows/pages.yml](../.github/workflows/pages.yml) 对应）；关闭自动合并（已核 `allow_auto_merge=false`、`has_issues=true`、`has_wiki=false`；不添加 automerge 工作流）。
+- [ ] 确认默认分支保护：至少禁止 force-push/删除 `main`；组织者之外不直接 push；投稿只走 PR。不要把投稿 PR 标成“已合并”。**2026-12-20 查询：main 尚未配置 branch protection，属待办。**
+- [x] GitHub Pages 由首次 push 自动触发并部署成功（run 50644898992，18s，Build/Deploy 通过）；访问 <https://kanghelyu.org/open-gala-2027/> 核对资源、CTA 与倒计时（账号自定义域名使其从 `kanghelyu.github.io/open-gala-2027/` 跳转）；**站点已上线，地址与验证见 [LAUNCH.md](LAUNCH.md)**。
+- [ ] 用测试账号或自己的 fork 开一个真实草稿 PR，首次触发 `validate-pr` 并现场核对：从 base 分支运行、只读 token 能读取 PR 文件、坏表单会变红并写明原因；目前仅通过本地 62 项离线测试，尚无外部真实 PR。测试稿不要留在 `submissions/`。
+- [x] 确认 `scheduled-review.yml` 在 `main` 上可用；手动 `workflow_dispatch` 预检成功（run 50645202955：所有步骤成功、截止前 no-op、没有提交冻结文件）；cron 为 `0 1 * * *`（北京时间 09:00），可在 Actions 页 `Run workflow` 手动触发。**首次按截止线的真实冻结仍待 2027-01-10，需检查定时运行并在失败/延迟时补跑。**
 - [ ] 建立内部记录（不公开的表格/文档）：评委候选与利益冲突、权利复核记录、母版交接清单、固定发布账号与备用设备。不要把评委私人联系方式放进仓库。
 - [ ] 确定对外发布主阵地（仓库 Issue #1 / 公告 Issue、Release 或 Pages），准备中英文简介与首轮 outreach 稿件。
 
@@ -110,7 +112,7 @@
 ## 11. 本地可复核命令（当前仓库）
 
 ```bash
-# 规则/校验/冻结/审计单元测试（离线；约 100+ 项）
+# 规则/校验/冻结/审计单元测试（离线；当前 62 项）
 python -m unittest discover -s tests -v
 
 # 校验模板或一份表单

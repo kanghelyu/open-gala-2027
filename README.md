@@ -15,20 +15,20 @@
   &nbsp;·&nbsp;
   <a href="submissions/_template.yml">看报名表模板</a>
   &nbsp;·&nbsp;
-  <a href="https://kanghelyu.github.io/open-gala-2027/">说明页（含 3 分钟说明片）</a>
+  <a href="https://kanghelyu.org/open-gala-2027/">说明页（含 3 分钟说明片）</a>
 </p>
 
-> 说明页 [kanghelyu.github.io/open-gala-2027](https://kanghelyu.github.io/open-gala-2027/) 由 GitHub Pages 从本仓库 `site/` 部署；站点和说明片均不需要登录，第三方视频托管若不可用，以本仓库文件为准。
+> 说明页 [kanghelyu.org/open-gala-2027](https://kanghelyu.org/open-gala-2027/) 由 GitHub Pages 从本仓库 `site/` 部署。账号启用了自定义域名，旧地址 `kanghelyu.github.io/open-gala-2027/` 会自动跳转到此；站点和说明片均不需要登录，第三方视频托管若不可用，以本仓库文件为准。
 
 ## 先看说明片：四小时怎么凑？先把账摊开。
 
 [![观看 3 分钟说明片：四小时怎么凑？先把账摊开。](site/assets/film-poster.jpg)](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4)
 
-**3 分钟，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 14 MB，13.4 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4) · [Release v1.0.0 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0) · [在说明页直接看](https://kanghelyu.github.io/open-gala-2027/#film)
+**3 分钟，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 14 MB，13.4 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4) · [Release v1.0.0 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0) · [在说明页直接看](https://kanghelyu.org/open-gala-2027/#film)
 
 它不卖焦虑，也不画大饼：把 **120 个有效 PR、最多 40 个节目、30–900 秒、14,400 秒 = 432,000 帧** 的账摊开，讲清楚为什么办、怎么交、截止后怎么冻结、谁来看、分数怎么算，以及凑不够四小时怎么办。片中关于总台春晚的观众讨论都只作为公开意见引用；本活动是独立线上村晚，与总台没有合作或授权关系。
 
-制作选用本机已有的开源 Video Studio 渲染引擎与 **MamboTTS v2.0.0（GPT-SoVITS）默认曼波音色**，画面为原创排版，未使用任何央视素材。完整可行性、技术比较、限制与发布验证见 [docs/LAUNCH.md](docs/LAUNCH.md)。
+制作选用本机已有的 Video Studio 渲染引擎与开源 **MamboTTS v2.0.0（GPT-SoVITS）默认曼波音色**，编码用 FFmpeg、排版用 Pillow；画面为原创设计，未使用任何央视素材。完整可行性、技术比较、限制与发布验证见 [docs/LAUNCH.md](docs/LAUNCH.md)。
 
 ## 这是什么
 
@@ -233,7 +233,7 @@ python scripts/validate_entry.py submissions/_template.yml --path submissions/yo
 python scripts/audit_frozen.py --output-dir .
 ```
 
-- 交付时测试记录：**2026-12-20 运行 `python -m unittest discover -s tests -q`：62 项全部通过（0.172s）**，其中新增 2 项回归测试，确认 PR 文件名中的 Markdown/HTML 不能注入可信校验机器人写的 Step Summary；另做了 Python 编译、工作流/模板 YAML 解析、`site/assets/app.js` 语法与纯函数冒烟检查、HTML 结构/锚点/本地资源与 Markdown 相对链接检查。
+- 交付时测试记录：**2026-12-20 运行 `python -m unittest discover -s tests -q`：62 项全部通过（约 0.17s）**，其中新增 2 项回归测试，确认 PR 文件名中的 Markdown/HTML 不能注入可信校验机器人写的 Step Summary；另做了 Python 编译、工作流/模板 YAML 解析、`site/assets/app.js` 语法与纯函数冒烟检查、HTML 结构/锚点/本地资源与 Markdown 相对链接检查。
 - 校验器只做静态校验：**不**请求 `video_url`、不打开视频、不评判创意。所有投稿字段都按不可信数据处理（`yaml.SafeLoader` 子类 + 重复键拒绝；无 `eval`/`exec`；PR 校验不检出、不运行 PR 代码）。
 - 站点本地预览：`python -m http.server 8000 --directory site` → <http://localhost:8000/>（浏览器里的 GitHub/队列/Release 链接仍需联网）。
 
