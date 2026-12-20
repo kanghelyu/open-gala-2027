@@ -2,7 +2,7 @@
 
 > **四小时，一百二十个有效 PR，最多四十个节目。**
 
-**当前状态：🟥 征稿中** ｜ 征稿开放：2026-12-20 ｜ 截止：**2027-01-09 23:59:59（Asia/Shanghai，含此秒）** ｜ 审核开始：2027-01-10 09:00 ｜ 队列状态：[review/STATUS.md](review/STATUS.md)
+**当前状态：🟥 征稿中** ｜ 征稿开放：2026-12-20 ｜ 截止：**2027-01-09 23:59:59（Asia/Shanghai，含此秒）** ｜ 审核开始：2027-01-10 00:00 ｜ 队列状态：[review/STATUS.md](review/STATUS.md)
 
 **一句话的承诺**：你提交一份原创视频（视频留在公开外链，仓库只收一张 YAML 报名表），人类评委认真看完，我们尽力把它放进一台 **2027-04-01 20:00（Asia/Shanghai）** 线上放映、“目标 4:00:00”的独立村晚。
 
@@ -22,9 +22,11 @@
 
 ## 先看说明片：四小时怎么凑？先把账摊开。
 
-[![观看 3 分钟说明片：四小时怎么凑？先把账摊开。](site/assets/film-poster.jpg)](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4)
+[![观看 3 分钟说明片：四小时怎么凑？先把账摊开。](site/assets/film-poster.jpg)](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.1.0/open-gala-2027-call.mp4)
 
-**3 分钟，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 14 MB，13.4 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4) · [Release v1.0.0 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0) · [在说明页直接看](https://kanghelyu.org/open-gala-2027/#film)
+**3 分钟，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 14 MB，13.6 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.1.0/open-gala-2027-call.mp4) · [Release v1.1.0 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.1.0) · [在说明页直接看](https://kanghelyu.org/open-gala-2027/#film)
+
+> **v1.1.0（2026-12-21）**：审核自 **2027-01-10 00:00（北京时间）** 开始，片中口播/字幕与页面已同步；并修复三处画面卡片未显示的合成问题，已重渲染、重混音并重跑质检。旧版 v1.0.0 已撤回。
 
 它不卖焦虑，也不画大饼：把 **120 个有效 PR、最多 40 个节目、30–900 秒、14,400 秒 = 432,000 帧** 的账摊开，讲清楚为什么办、怎么交、截止后怎么冻结、谁来看、分数怎么算，以及凑不够四小时怎么办。片中关于总台春晚的观众讨论都只作为公开意见引用；本活动是独立线上村晚，与总台没有合作或授权关系。
 
@@ -45,7 +47,7 @@
 
 | 想了解 | 去哪 |
 | --- | --- |
-| 3 分钟说明片、开源制作方案与上线记录 | [docs/LAUNCH.md](docs/LAUNCH.md) · [Release v1.0.0](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0) |
+| 3 分钟说明片、开源制作方案与上线记录 | [docs/LAUNCH.md](docs/LAUNCH.md) · [Release v1.1.0](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.1.0) |
 | 完整规则、资格、撤回、更正 | [docs/RULES.md](docs/RULES.md) |
 | 法律条款（v1.0，2026-12-20 生效） | [TERMS.md](TERMS.md) |
 | 权利范围、许可说明 | [NOTICE.md](NOTICE.md) · [CONTENT-LICENSE.md](CONTENT-LICENSE.md) |
@@ -80,7 +82,7 @@
 4. **Propose new file → Create pull request**：GitHub 网页的 “new file” 流程本身就会通过 **Propose new file** 发起 PR；在 PR 标题/描述里写一句简介即可（模板会自动带出检查清单）。如果 PR 是 Draft，记得点 **Ready for review**。
 5. **等自动校验变绿**：`validate-pr` 会检查格式、路径、作者、时长、许可、链接形状等。红了就按提示直接改**同一个 PR / 同一个文件**；截止前可以反复改，不用重开。保持 PR **Open + Ready for review**，直到冻结完成（见下）。
 
-> **截止以 `created_at` 为准**：PR 必须在 **2027-01-09 23:59:59 +08（= 2027-01-09T15:59:59Z，含此秒）** 或之前由 GitHub 创建。晚一秒都不行，即使定时任务还没跑、即使内容完美。审核开始后首次成功的可信运行会冻结队列；**冻结可能晚于 1/10 09:00，请在那之前保持 PR 开放、非草稿、Fork 公开**。草稿、关闭、合并、重复、逾期、格式/作者不一致的投稿不会进入评审；更早的无效 PR 不占账号名额。详见 [RULES §4–§5](docs/RULES.md)。
+> **截止以 `created_at` 为准**：PR 必须在 **2027-01-09 23:59:59 +08（= 2027-01-09T15:59:59Z，含此秒）** 或之前由 GitHub 创建。晚一秒都不行，即使定时任务还没跑、即使内容完美。审核开始后首次成功的可信运行会冻结队列；**冻结可能晚于 1/10 00:00，请在那之前保持 PR 开放、非草稿、Fork 公开**。草稿、关闭、合并、重复、逾期、格式/作者不一致的投稿不会进入评审；更早的无效 PR 不占账号名额。详见 [RULES §4–§5](docs/RULES.md)。
 
 ### 报名表里有什么
 
@@ -151,7 +153,7 @@
 | --- | --- |
 | **2026-12-20** | 征稿开放；TERMS v1.0 生效；开始接收 PR |
 | **2027-01-09 23:59:59** | **投稿截止**（含此秒；只看 PR 的 GitHub `created_at`） |
-| **2027-01-10 09:00** | 审核开始；可信定时任务在此后首次成功运行时**冻结队列**（可能延迟；之后不再接受新投稿/修改） |
+| **2027-01-10 00:00** | 审核开始；可信定时任务在此后首次成功运行时**冻结队列**（可能延迟；之后不再接受新投稿/修改） |
 | 2027-01-11 18:00 前 | 仅限冻结后退出/取消资格造成的空缺，按候补顺位递补并公开记录；之后不再递补 |
 | 2027-01-20 | 组织者第一次可播素材盘点（内部 Go/No-Go 检查点，不改变投稿截止） |
 | 2027-01-12 – 02-15 | 3 名人类评委独立评分（内部截止 2/15 23:59） |
@@ -171,7 +173,7 @@
 flowchart TD
     A["写报名表 submissions/你的GitHub用户名.yml<br/>并在 2027-01-09 23:59:59 +08 前开 PR"] --> B{"PR 校验：单文件、作者一致、<br/>30–900 秒、权利声明、公开 https 链接"}
     B -->|"格式/资格不合格"| X["按规则不进入评审<br/>（截止前可修改同一个 PR）"]
-    B -->|"看起来合格，等待冻结"| C["1/10 09:00 后首次成功的可信运行<br/>冻结快照；只看 GitHub created_at"]
+    B -->|"看起来合格，等待冻结"| C["1/10 00:00 后首次成功的可信运行<br/>冻结快照；只看 GitHub created_at"]
     C -->|"逾期 / 草稿 / 关闭 / 合并 / 无效 / 重复"| Y["不占 120 名额；逾期永不进入评审"]
     C -->|"有效且去重后按 created_at 前 120"| D["匿名评审副本 → 3 名人类评委独立评分"]
     C -->|"有效但排在第 120 之后"| W["公开候补 waitlist<br/>仅在 1/11 18:00 前有空缺时依次递补"]

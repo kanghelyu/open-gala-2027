@@ -4,8 +4,8 @@ name: Scheduled review — freeze intake & audit
 # runs, with the repository-scoped GITHUB_TOKEN. It never runs PR code and never
 # reads secrets from PRs.
 #
-# - Daily at 01:00 UTC = 09:00 Asia/Shanghai.
-# - Before 2027-01-10 09:00 +08: the freeze script is a quiet no-op.
+# - Daily at 16:00 UTC (next day in UTC) = 00:00 Asia/Shanghai.
+# - Before 2027-01-10 00:00 +08: the freeze script is a quiet no-op.
 # - At/after review start: the first successful run writes queue.json,
 #   freeze-manifest.json and STATUS.md and commits them once.
 # - After freeze: the script refuses to overwrite; subsequent runs only verify
@@ -23,7 +23,7 @@ name: Scheduled review — freeze intake & audit
 
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "0 16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -117,7 +117,7 @@ jobs:
               echo "- **已冻结**：队列与清单见 \`review/queue.json\`、\`review/freeze-manifest.json\`、\`review/STATUS.md\`。"
               echo "- 后续定时运行只做本地完整性校验，**不会**覆盖队列或接收新 PR。"
             else
-              echo "- **尚未冻结**：未到 2027-01-10 09:00（Asia/Shanghai），或本次运行尚未写入；请查看上方日志与 \`review/STATUS.md\`。"
+              echo "- **尚未冻结**：未到 2027-01-10 00:00（Asia/Shanghai），或本次运行尚未写入；请查看上方日志与 \`review/STATUS.md\`。"
             fi
             echo "- 资格只由 GitHub 服务器 \`created_at\` 决定；调度延迟或失败不会放宽截止，也不会提前接收。"
             echo "- 人工核对步骤见 [docs/CHECKLIST.md](https://github.com/kanghelyu/open-gala-2027/blob/main/docs/CHECKLIST.md)。"

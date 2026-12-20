@@ -10,7 +10,7 @@ candidate YAML files immutably by commit SHA, validates them in-process with
     review/freeze-manifest.json
     review/STATUS.md
 
-before the freeze: no write (scheduled job is a no-op, exit 0). The 09:00
+before the freeze: no write (scheduled job is a no-op, exit 0). The 00:00
 Asia/Shanghai boundary is a gate for running the freeze, not an eligibility
 timestamp: eligibility is decided ONLY by each PR's immutable server
 ``created_at`` compared with 2027-01-09 23:59:59 +08:00. Freeze is one-shot:
@@ -193,7 +193,7 @@ def evaluate_intake(
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware")
     if now < REVIEW_START_UTC:
-        raise ValueError("freeze cannot run before review_start 2027-01-10T01:00:00Z")
+        raise ValueError("freeze cannot run before review_start 2027-01-09T16:00:00Z")
     if not isinstance(repo, str) or not REPO_RE.fullmatch(repo):
         raise ValueError("repo must look like owner/name")
     if source_commit is not None and not SHA_RE.fullmatch(source_commit):
@@ -443,7 +443,7 @@ def evaluate_intake(
         "review_start": REVIEW_START_ISO,
         "intake_opens_local": "2026-12-20 00:00:00 Asia/Shanghai",
         "cutoff_local": "2027-01-09 23:59:59 Asia/Shanghai",
-        "review_start_local": "2027-01-10 09:00:00 Asia/Shanghai",
+        "review_start_local": "2027-01-10 00:00:00 Asia/Shanghai",
         "terms_version": "1.0",
         "capacity": CAPACITY,
         "source_commit": source_commit,
@@ -495,7 +495,7 @@ def render_status_md(queue: dict[str, Any], manifest: dict[str, Any], *, queue_p
         "",
         f"- 冻结时间（UTC）：`{queue['frozen_at']}`",
         f"- 截止时间：`{queue['cutoff']}`（2027-01-09 23:59:59 Asia/Shanghai）",
-        f"- 审核开始：`{queue['review_start']}`（2027-01-10 09:00:00 Asia/Shanghai）",
+        f"- 审核开始：`{queue['review_start']}`（2027-01-10 00:00:00 Asia/Shanghai）",
         "- 资格时间戳：PR 的 GitHub 服务器 `created_at`；不使用本地时间、运行时间或 `updated_at`。",
         "- 冻结后不再接收新报名，也不会自动改动本队列。若确需更正，须按 TERMS.md 与 docs/RULES.md 的透明更正流程，由维护者复核并公告。",
         "",
@@ -830,7 +830,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         effective_now = parse_utc_iso8601(args.now) if args.now else datetime.now(timezone.utc)
     except ValueError:
-        print("错误：--now 必须是 UTC ISO-8601 时间，例如 2027-01-10T01:00:00Z。", file=sys.stderr)
+        print("错误：--now 必须是 UTC ISO-8601 时间，例如 2027-01-09T16:00:00Z。", file=sys.stderr)
         return 2
 
     output_dir = Path(args.output_dir).resolve()
@@ -845,21 +845,21 @@ def main(argv: list[str] | None = None) -> int:
         print("尚未冻结；--no-network 不执行抓取，退出。")
         return 0
 
-    # Gate #1: the freeze job only runs at/after 2027-01-10 09:00 +08. Before the
+    # Gate #1: the freeze job only runs at/after 2027-01-10 00:00 +08. Before the
     # cutoff, scheduled runs are a quiet no-op. An explicit --now before the review
     # start is a refusal for a real run; dry-run needs a simulated time >= review_start.
     review_started = effective_now >= REVIEW_START_UTC
     if not review_started:
         if args.dry_run or args.now:
             print(
-                "拒绝执行：冻结只能在 2027-01-10 09:00:00 Asia/Shanghai（2027-01-10T01:00:00Z）及之后运行；"
+                "拒绝执行：冻结只能在 2027-01-10 00:00:00 Asia/Shanghai（2027-01-09T16:00:00Z）及之后运行；"
                 "dry-run 演练请使用 --now 指定不早于 review_start 的模拟时间。",
                 file=sys.stderr,
             )
             return 2
         print(
             "尚未到冻结时间：当前 UTC "
-            f"{format_utc(effective_now)}，早于 review_start {REVIEW_START_ISO}（2027-01-10 09:00 Asia/Shanghai）。"
+            f"{format_utc(effective_now)}，早于 review_start {REVIEW_START_ISO}（2027-01-10 00:00 Asia/Shanghai）。"
             "本次定时运行不做任何修改，等待下次运行。"
         )
         return 0

@@ -21,7 +21,7 @@
 - [ ] 确认默认分支保护：至少禁止 force-push/删除 `main`；组织者之外不直接 push；投稿只走 PR。不要把投稿 PR 标成“已合并”。**2026-12-20 查询：main 尚未配置 branch protection，属待办。**
 - [x] GitHub Pages 由首次 push 自动触发并部署成功（run 50644898992，18s，Build/Deploy 通过）；访问 <https://kanghelyu.org/open-gala-2027/> 核对资源、CTA 与倒计时（账号自定义域名使其从 `kanghelyu.github.io/open-gala-2027/` 跳转）；**站点已上线，地址与验证见 [LAUNCH.md](LAUNCH.md)**。
 - [ ] 用测试账号或自己的 fork 开一个真实草稿 PR，首次触发 `validate-pr` 并现场核对：从 base 分支运行、只读 token 能读取 PR 文件、坏表单会变红并写明原因；目前仅通过本地 62 项离线测试，尚无外部真实 PR。测试稿不要留在 `submissions/`。
-- [x] 确认 `scheduled-review.yml` 在 `main` 上可用；手动 `workflow_dispatch` 预检成功（run 50645202955：所有步骤成功、截止前 no-op、没有提交冻结文件）；cron 为 `0 1 * * *`（北京时间 09:00），可在 Actions 页 `Run workflow` 手动触发。**首次按截止线的真实冻结仍待 2027-01-10，需检查定时运行并在失败/延迟时补跑。**
+- [x] 确认 `scheduled-review.yml` 在 `main` 上可用；手动 `workflow_dispatch` 预检成功（run 50645202955：所有步骤成功、截止前 no-op、没有提交冻结文件）；cron 为 `0 16 * * *`（北京时间 00:00），可在 Actions 页 `Run workflow` 手动触发。**首次按截止线的真实冻结仍待 2027-01-10，需检查定时运行并在失败/延迟时补跑。**
 - [ ] 建立内部记录（不公开的表格/文档）：评委候选与利益冲突、权利复核记录、母版交接清单、固定发布账号与备用设备。不要把评委私人联系方式放进仓库。
 - [ ] 确定对外发布主阵地（仓库 Issue #1 / 公告 Issue、Release 或 Pages），准备中英文简介与首轮 outreach 稿件。
 
@@ -32,13 +32,13 @@
 - [ ] 明确告知：**必须在截止前把 PR 保持为 Open + Ready for review（非 Draft）**；截止后（含 1/10 后）不合并、不修改队列、不口头保证名额。
 - [ ] 记录“视频可能不可公开访问 / 地区限制 / 需登录 / 无下载权限”的线索；通知作者在冻结前自检；不要用“打开过”代替冻结后的正式抽检。
 - [ ] 1/1–1/6 宣发第二波（见 PLAN §7），不刷屏、不骚扰、不私信轰炸；公开征集状态与真实进度（如“已收到 N 份”仅在人工核对后发布）。
-- [ ] **1/8–1/9**：发布截止提醒（写明北京时间与 `created_at` 规则）；确认有人在北京时间 1/9 23:59–1/10 01:00 能查看 Actions/仓库状态。
+- [ ] **1/8–1/9**：发布截止提醒（写明北京时间与 `created_at` 规则）；确认有人在北京时间 1/9 23:59–1/10 00:30 能查看 Actions/仓库状态。
 - [ ] 1/9 23:59:59 之后：**不再接受任何新 PR、不再更新已有 PR 内容**（作者截止后编辑不获承认）；不删除、不合并、不关闭任何可能合格的 PR，保持原状态等待冻结。
-- [ ] 若发现队列脚本/校验规则有 bug：在 **1/10 09:00 前**修复并合并到 `main`；冻结开始后修 bug 走公开更正流程，不能直接重写快照。
+- [ ] 若发现队列脚本/校验规则有 bug：在 **1/10 00:00 前**修复并合并到 `main`；冻结开始后修 bug 走公开更正流程，不能直接重写快照。
 
 ## 3. 冻结窗口（1/9 23:59:59 – 冻结完成）
 
-- [ ] 1/10 09:00 后检查 `scheduled-review.yml` 是否成功运行。**若延迟/失败**：手动 `Run workflow`（`workflow_dispatch`）重跑；冻结只认截止前的 `created_at`，运行晚不改变资格。
+- [ ] 1/10 00:00 后检查 `scheduled-review.yml` 是否成功运行。**若延迟/失败**：手动 `Run workflow`（`workflow_dispatch`）重跑；冻结只认截止前的 `created_at`，运行晚不改变资格。
 - [ ] 确认产物已提交并出现在 `main`：`review/queue.json`、`review/freeze-manifest.json`、`review/STATUS.md`。
 - [ ] 核对：`freeze-manifest.json` 的 `queue_sha256` 与 `review/queue.json` 的 SHA-256 一致；`eligible_count`、`entered_review_count`、`waitlist_count`、`invalid_count`、`late_count` 与队列一致；`entered_review_count ≤ 120`。
 - [ ] 记录冻结运行 URL、运行时间、`source_sha`、`frozen_at`、manifest SHA；在公告 Issue 贴摘要。**不要手工修改冻结文件**；如代码 bug 导致错误，另开公开更正 Issue，保留原快照与差异。

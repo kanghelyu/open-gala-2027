@@ -6,7 +6,7 @@
 
 | 路径 | 内容 | 何时出现 |
 | --- | --- | --- |
-| [queue.json](queue.json) | 征稿期占位（`status: intake_open`）→ 冻结后的完整透明队列（`status: frozen`：进入评审、候补、无效、逾期及原因） | 现在 / 2027-01-10 09:00 后冻结 |
+| [queue.json](queue.json) | 征稿期占位（`status: intake_open`）→ 冻结后的完整透明队列（`status: frozen`：进入评审、候补、无效、逾期及原因） | 现在 / 2027-01-10 00:00 后冻结 |
 | `freeze-manifest.json` | 冻结清单：`queue_sha256`、队列字节数、计数、冻结时间、来源提交 SHA；**冻结完成的标记** | 冻结时生成；**冻结前不存在**（不要提前创建） |
 | [STATUS.md](STATUS.md) | 当前阶段与日期的人工可读状态；冻结时由脚本重写 | 持续更新 |
 | [scorecard-template.csv](scorecard-template.csv) | 评委逐作品评分记录模板（私有工作底稿格式；公开版由主办方脱敏汇总） | 现在提供 |
@@ -19,7 +19,7 @@
 ```mermaid
 stateDiagram-v2
     [*] --> intake_open: 2026-12-20 征稿开放
-    intake_open --> frozen: 2027-01-10 09:00 后首次冻结\n（created_at 截止已过）
+    intake_open --> frozen: 2027-01-10 00:00 后首次冻结\n（created_at 截止已过）
     frozen --> frozen: 每日只读完整性审计\n不改队列、不接受新 PR
 ```
 
@@ -34,7 +34,7 @@ stateDiagram-v2
 | 阶段 | 日期 | 产出 / 说明 |
 | --- | --- | --- |
 | 征稿 | 2026-12-20 – 2027-01-09 23:59:59 | 只接收新 PR / 同 PR 修改；`created_at` 为准 |
-| 冻结与准备 | 2027-01-10 09:00 – 01-12 | 冻结队列、哈希审计；制作匿名评审副本与作品码；评委培训/利益冲突申报 |
+| 冻结与准备 | 2027-01-10 00:00 – 01-12 | 冻结队列、哈希审计；制作匿名评审副本与作品码；评委培训/利益冲突申报 |
 | 候补递补窗口 | 至 **2027-01-11 18:00** 且必须在独立评分开始前 | 仅当已进评审者退出/失格；按候补顺序；公开记录 |
 | 独立评分 | 2027-01-12 – 02-15（内部截止 02-15 23:59） | 3 名评委各自完成；无相互讨论、无 AI 打分 |
 | 汇总 / 仲裁 / 初选 | 2027-02-16 – 02-20 | 算分、触发第 4 仲裁、强制标记处置、初选 ≤40 + fallback；2/20 通知 |
@@ -76,7 +76,7 @@ python scripts/audit_frozen.py --output-dir .
 python scripts/audit_frozen.py --output-dir .
 
 # 冻结脚本（维护者/调度运行，会联网；到点前是 no-op）
-python scripts/freeze_intake.py --dry-run --now 2027-01-10T01:05:00Z
+python scripts/freeze_intake.py --dry-run --now 2027-01-09T16:05:00Z
 
 # 节目单 / EDL 时间线审计（14400s = 432000f）
 python scripts/audit_duration.py review/playbill.json --edl

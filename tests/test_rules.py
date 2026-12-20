@@ -471,7 +471,7 @@ class ClassificationTests(unittest.TestCase):
         p = make_pr(1, "alice", "2026-12-20T00:00:00Z")
         p["user"]["login"] = "bad_login"
         self.assertEqual(inspect_pr(p)["state"], "invalid")
-        self.assertEqual(REVIEW_START_UTC, datetime(2027, 1, 10, 1, 0, 0, tzinfo=timezone.utc))
+        self.assertEqual(REVIEW_START_UTC, datetime(2027, 1, 9, 16, 0, 0, tzinfo=timezone.utc))
 
 
 # ===========================================================================
@@ -504,10 +504,16 @@ class FreezeTests(unittest.TestCase):
 
     def test_refuses_to_freeze_before_review_start(self):
         with self.assertRaises(ValueError):
-            self.evaluate([], now=NOW - timedelta(seconds=1))
+            self.evaluate([], now=REVIEW_START_UTC - timedelta(seconds=1))
         naive = datetime(2027, 1, 10, 1, 0, 0)
         with self.assertRaises(ValueError):
             self.evaluate([], now=naive)
+        # The 20-day intake closes at 23:59:59 +08; one second later the first
+        # trusted run is allowed to freeze, even though it is a new calendar day.
+        early_queue, early_manifest = self.evaluate([], now=REVIEW_START_UTC)
+        self.assertEqual(early_queue["review_start"], "2027-01-09T16:00:00Z")
+        self.assertEqual(early_queue["review_start_local"], "2027-01-10 00:00:00 Asia/Shanghai")
+        self.assertEqual(early_manifest["frozen_at"], "2027-01-09T16:00:00Z")
 
     def test_capacity_120_and_ranked_waitlist(self):
         pulls = []

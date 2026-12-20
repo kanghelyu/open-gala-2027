@@ -11,7 +11,7 @@
 | 3 分钟征集说明片（Release 直链） | <https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4> |
 | Release v1.0.0 | <https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0> |
 | 征稿窗口 | 2026-12-20 至 **2027-01-09 23:59:59 +08**（含此秒） |
-| 审核开始 / 冻结 | **2027-01-10 09:00 +08** 起首次成功的可信运行 |
+| 审核开始 / 冻结 | **2027-01-10 00:00 +08** 起首次成功的可信运行 |
 | 线上放映（目标 4:00:00） | 2027-04-01 20:00 +08；正式节目单 2027-03-01 |
 
 这是社区独立线上活动，**不是总台春晚，与央视/总台没有合作或授权关系**。2027-02-05 是除夕；我们把独立线上放映放在 4 月 1 日，并沿用 `open-gala-2027` 仓库名，不在片名、页面或宣传里借央视名义。
@@ -60,7 +60,7 @@
 3. **为什么收｜不开许愿池**：开源不是许愿池，光喊投稿，四小时不会自己长。容量、截止、可信、时长，草台班子办村晚，这四样不能糊。
 4. **容量｜120 与 40**：GitHub 仓库不是无底洞，只收一百二十个有效 PR 进审核。一个账号一张表，视频别塞仓库，填公开链接。名额看服务端创建时间，先到先得。不是拼多多，别喊砍一刀。
 5. **怎么交｜PR 是上菜**：怎么交？打开仓库，新建报名表，点 Pull Request。别以为只能修代码，它就是：“菜端来了，请过目。”我们只读表里文本，不执行你的代码。
-6. **20 天｜截止与起评**：从十二月二十号起，只收二十天。二零二七年一月九号晚，十一点五十九分五十九秒截止。次日上午九点开审。过点的新报名，下次一定也不收。
+6. **20 天｜截止与起评**：从十二月二十号起，只收二十天。二零二七年一月九号晚，十一点五十九分五十九秒截止。次日凌晨零点开审。过点的新报名，下次一定也不收。
 7. **快照｜按时封存**：到点，定时任务封存：号码、作者、时间、指纹。之后偷改分支不算。交卷又改答案，监考老师不认。
 8. **评审｜人打分，不是 AI 裁判**：三位匿名评审各打一百分：内容与创意三十，完成度与视听二十五。幽默共鸣年味二十，开放原创十五，合规可播十，正好一百。分差大就仲裁，最多选四十个。自动审核只管格式，不装大师。
 9. **时长｜按帧排账**：四小时，一万四千四百秒，一秒三十帧，四十三万二千帧。投稿三十秒到十五分钟。但四十条哪能条条刚好凑满四小时？先放完整作品，再用原创串场、片头片尾、转场补位。差太多就按授权节选或换下一名，最后逐帧验账，不偷改原片。
@@ -105,7 +105,7 @@
 - **仓库首发**：`kanghelyu/open-gala-2027` 为公开仓库，默认分支 `main`，已启用 Issues（Wiki、Discussions 关闭），`allow_auto_merge=false`；2026-12-20 23:37 +08 推送根提交 `933a46f`（`feat: launch open-gala-2027 call and film`）。仓库主页已设为说明页地址；此次推送后 `docs/`、README 与站点上线记录为紧随其后的文档提交。仓库默认 workflow 权限为 read-only；为让 `scheduled-review` 将来能推送冻结产物，已将默认 workflow 权限设为 write、禁止其批准 PR 审查，三个 workflow 内仍各自声明最小权限。**`main` 尚未配置 branch protection，是待办。**
 - **Release v1.0.0**：通过 `gh release create v1.0.0 --latest` 发布，含 `open-gala-2027-call.mp4`（14,047,885 字节）、`open-gala-2027-poster.jpg`（175,839 字节）与 `SHA256SUMS.txt`；Release 页 <https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0>。用 `curl -L` 从公开 Release URL 下载完整 MP4 后实测 SHA-256 = `2ede7b05403eb58a647d361222843a50b39560fb94d77390aaa1028a3403d05f`，与本地成片一致。海报 SHA-256 = `fd36d713b77704f44ec5c719c12ec0a0871ebae0326e0651fb1403ba9db1e59c`。
 - **GitHub Pages**：通过 REST `POST repos/kanghelyu/open-gala-2027/pages` 设置 `build_type=workflow`。首次 push 触发的 `Deploy static site to GitHub Pages` run **50644898992** `completed/success`（18s，Build 与 Deploy 均成功）。账号已配置自定义域名，Pages API 返回 `html_url=https://kanghelyu.org/open-gala-2027/`，证书已 approved；`https://kanghelyu.org/open-gala-2027/` 与跟随重定向后的 `https://kanghelyu.github.io/open-gala-2027/` 均返回 HTTP 200，首页、海报、`app.js`、raw `queue.json` 可访问。canonical、Open Graph、README 与文档已对该实际地址对齐；本记录的文档提交会再触发一次 Pages 部署。
-- **Actions 预检**：手动 `gh workflow run scheduled-review.yml --ref main`，run **50645202955**（`workflow_dispatch`，head `933a46f`）`completed/success`，9 个步骤全部 success；“Freeze intake (idempotent; no-op before deadline; never overwrites)”成功，截止前未产生冻结文件或提交；日志提示 Node 20 actions 被 GitHub 强制以 Node 24 运行（`actions/checkout`、`actions/setup-python` 弃用警告，不影响本次成功，后续维护可升级 pinned 版本）。**真实 cron 首次触发与按 `created_at` 截止线冻结仍须在 2027-01-10 09:00 +08 后确认；如延迟/失败需手动 dispatch。** 另在本会话设置了 2027-01-10 09:05 +08 的审核启动检查提醒，只作人工辅助，不是仓库的自动审核依赖。
+- **Actions 预检**：手动 `gh workflow run scheduled-review.yml --ref main`，run **50645202955**（`workflow_dispatch`，head `933a46f`）`completed/success`，9 个步骤全部 success；“Freeze intake (idempotent; no-op before deadline; never overwrites)”成功，截止前未产生冻结文件或提交；日志提示 Node 20 actions 被 GitHub 强制以 Node 24 运行（`actions/checkout`、`actions/setup-python` 弃用警告，不影响本次成功，后续维护可升级 pinned 版本）。**真实 cron 首次触发与按 `created_at` 截止线冻结仍须在 2027-01-10 00:00 +08 后确认；如延迟/失败需手动 dispatch。** 另在本会话设置了 2027-01-10 00:05 +08 的审核启动检查提醒，只作人工辅助，不是仓库的自动审核依赖。
 - **尚未完成/不可吹的部分**：分支保护、正式招募 3+1 评委与权利/播出团队、真实 PR 的 live 校验、2027-01-10 的实际定时冻结、4 小时节目与 2027-04-01 的放映都还没发生；本页只记录已测到的事实。
 
 > 一句话：**四小时怎么凑齐？公开收，按时封，认真评，每秒算明白。剩下的，就差你那道菜。**

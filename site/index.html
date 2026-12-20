@@ -155,8 +155,8 @@
       <div class="wrap film-grid">
         <figure class="film-figure">
           <video class="film-video" controls preload="none" poster="assets/film-poster.jpg" width="1920" height="1080" playsinline aria-label="2027 开源村晚节目征集说明片：四小时怎么凑？先把账摊开。">
-            <source src="https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4" type="video/mp4">
-            你的浏览器不能直接播放 MP4。请<a href="https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4">打开或下载说明片（3 分钟，约 14 MB）</a>。
+            <source src="https://github.com/kanghelyu/open-gala-2027/releases/download/v1.1.0/open-gala-2027-call.mp4" type="video/mp4">
+            你的浏览器不能直接播放 MP4。请<a href="https://github.com/kanghelyu/open-gala-2027/releases/download/v1.1.0/open-gala-2027-call.mp4">打开或下载说明片（3 分钟，约 14 MB）</a>。
           </video>
           <figcaption>
             <span>2027 开源村晚 · 节目征集说明片</span>
@@ -170,12 +170,12 @@
           <p class="film-lead">这不是总台春晚，是一台公开征稿的独立线上村晚。弄不懂规则、不会写代码、怕四小时是画饼？先花三分钟，听曼波把账一笔一笔算给你听。</p>
           <ol class="film-points">
             <li><span>01</span><p><strong>名额有上限。</strong>最多 120 个有效 PR 进入评审，最多 40 个节目；单个节目 30 秒到 15 分钟，四小时按帧排账。</p></li>
-            <li><span>02</span><p><strong>截止不讲情面。</strong>2027-01-09 23:59:59（北京时间）之后创建的 PR 不再接收；审核从 1 月 10 日 09:00 开始。</p></li>
+            <li><span>02</span><p><strong>截止不讲情面。</strong>2027-01-09 23:59:59（北京时间）之后创建的 PR 不再接收；审核从 1 月 10 日 00:00 开始。</p></li>
             <li><span>03</span><p><strong>评委是活人。</strong>三位人类评委独立看片，100 分五个维度说清楚；分差过大或权利存疑，上第四位仲裁。</p></li>
           </ol>
           <div class="film-actions">
-            <a class="btn btn-primary" href="https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4" rel="noopener">直接看 MP4（约 14 MB）<span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost film-ghost" href="https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0" rel="noopener">Release 说明<span aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary" href="https://github.com/kanghelyu/open-gala-2027/releases/download/v1.1.0/open-gala-2027-call.mp4" rel="noopener">直接看 MP4（约 14 MB）<span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost film-ghost" href="https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.1.0" rel="noopener">Release 说明<span aria-hidden="true">↗</span></a>
             <a class="film-text-link" href="#submit">看完啦，去交表 <span aria-hidden="true">→</span></a>
           </div>
           <p class="film-foot">曼波配音（MamboTTS 默认音色 · 正常语速）· 1920×1080 / 30fps · 刚好 3 分钟。用本机 Video Studio 排版渲染，MamboTTS、FFmpeg、Pillow 参与制作；中文字幕已烧录。</p>
@@ -203,7 +203,7 @@
         <div class="queue-card">
           <p class="queue-label">公开队列状态 <span class="queue-live">PUBLIC QUEUE</span></p>
           <p class="queue-state"><span class="status-dot" id="queue-dot" aria-hidden="true"></span><span id="queue-status" role="status" aria-live="polite">征稿中 · 尚未冻结</span></p>
-          <p class="queue-detail" id="queue-detail" aria-live="polite">尚未冻结：这里不是实时报名计数；正式名单将在 2027-01-10 09:00（北京时间）冻结后公开。</p>
+          <p class="queue-detail" id="queue-detail" aria-live="polite">尚未冻结：这里不是实时报名计数；正式名单将在 2027-01-10 00:00（北京时间）冻结后公开。</p>
           <p class="queue-updated"><a href="https://github.com/kanghelyu/open-gala-2027/pulls" rel="noopener">公开 PR 列表 <span aria-hidden="true">↗</span></a><span class="queue-sep" aria-hidden="true">·</span><a href="https://github.com/kanghelyu/open-gala-2027/blob/main/review/queue.json" rel="noopener">review/queue.json <span aria-hidden="true">↗</span></a><span class="queue-sep" aria-hidden="true">·</span><a href="https://github.com/kanghelyu/open-gala-2027/blob/main/review/STATUS.md" rel="noopener">STATUS.md <span aria-hidden="true">↗</span></a><span class="queue-sep" aria-hidden="true">·</span><span id="queue-updated">以仓库文件为准</span></p>
         </div>
       </div>
@@ -324,7 +324,7 @@
           <li class="how-step">
             <span class="how-no">04</span>
             <h3>按时冻结</h3>
-            <p>2027-01-10 09:00 后，可信定时任务按 <code>created_at</code> 快照所有 PR：前 120 个有效稿进评审，其余候补；之后不再收新稿。</p>
+            <p>2027-01-10 00:00 后，可信定时任务按 <code>created_at</code> 快照所有 PR：前 120 个有效稿进评审，其余候补；之后不再收新稿。</p>
             <p class="how-small">认 GitHub 服务器的时间，不认你那边的“还来得及”。</p>
           </li>
           <li class="how-step">
@@ -524,8 +524,8 @@
               <div><h3>23:59:59 截止 <span class="tl-badge">只看 created_at</span></h3><p>含此秒。此后到达的 PR 一律不进入评审；草稿、关闭、多文件、身份不符等无效 PR 不占名额。</p></div>
             </li>
             <li class="tl-item">
-              <time datetime="2027-01-10T09:00:00+08:00">2027.01.10</time>
-              <div><h3>09:00 开审 · 冻结队列</h3><p>可信定时任务或手动兜底快照有效 PR，按创建时间排序，前 120 个进入评审，其余候补；随后完成队列审计、匿名副本与评委培训。</p></div>
+              <time datetime="2027-01-10T00:00:00+08:00">2027.01.10</time>
+              <div><h3>00:00 开审 · 冻结队列</h3><p>可信定时任务或手动兜底快照有效 PR，按创建时间排序，前 120 个进入评审，其余候补；随后完成队列审计、匿名副本与评委培训。</p></div>
             </li>
             <li class="tl-item">
               <span class="tl-date">2027.01.12 – 02.15</span>
@@ -558,7 +558,7 @@
             <h3>截止、开审、<br>开席。</h3>
             <dl class="note-dates">
               <div><dt>截止</dt><dd><span>01.09</span><small>23:59:59</small></dd></div>
-              <div><dt>开审</dt><dd><span>01.10</span><small>09:00</small></dd></div>
+              <div><dt>开审</dt><dd><span>01.10</span><small>00:00</small></dd></div>
               <div><dt>开席</dt><dd><span>04.01</span><small>20:00</small></dd></div>
             </dl>
             <p class="note-small">目标是 4:00:00；若排播核验后不得不调整，以 3/1 正式节目单为准。已公告节目单优先；不可抗力按规则公开更正。</p>

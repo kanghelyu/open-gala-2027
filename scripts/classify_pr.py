@@ -22,12 +22,12 @@ from validate_entry import AUTHOR_GITHUB_RE, SUBMISSION_PATH_RE, _err
 INTAKE_OPENS_UTC = datetime(2026, 12, 19, 16, 0, 0, tzinfo=timezone.utc)
 # 2027-01-09 23:59:59 Asia/Shanghai. Inclusive: created_at <= this instant.
 DEADLINE_UTC = datetime(2027, 1, 9, 15, 59, 59, tzinfo=timezone.utc)
-# 2027-01-10 09:00:00 Asia/Shanghai. Freeze may run at or after this instant.
-REVIEW_START_UTC = datetime(2027, 1, 10, 1, 0, 0, tzinfo=timezone.utc)
+# 2027-01-10 00:00:00 Asia/Shanghai = 2027-01-09 16:00:00 UTC. Freeze may run at or after this instant.
+REVIEW_START_UTC = datetime(2027, 1, 9, 16, 0, 0, tzinfo=timezone.utc)
 
 INTAKE_OPENS_ISO = "2026-12-19T16:00:00Z"
 DEADLINE_ISO = "2027-01-09T15:59:59Z"
-REVIEW_START_ISO = "2027-01-10T01:00:00Z"
+REVIEW_START_ISO = "2027-01-09T16:00:00Z"
 
 CAPACITY = 120
 MIN_DURATION = 30
