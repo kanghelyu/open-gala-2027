@@ -119,11 +119,13 @@
 
 ### 5.1 发布验证记录（2026-12-21 更新，v1.2.0 邀请函版）
 
-- **本地测试**：`python -m unittest discover -s tests -q` 全部通过（含 PR 文件名 Markdown/HTML 注入回归测试）；`compileall`、`node --check site/assets/app.js`、`git diff --check` 通过；`python scripts/audit_frozen.py --output-dir .` 输出“尚未冻结，本次定时运行不做任何修改”。**尚无外部真实 PR，`validate-pr` 的首次 live 运行仍待真实投稿验证。**
-- **仓库**：`kanghelyu/open-gala-2027` 为公开仓库，默认分支 `main`，已启用 Issues（Wiki、Discussions 关闭），`allow_auto_merge=false`。仓库默认 workflow 权限为 read-only；为让 `scheduled-review` 将来能推送冻结产物，已设为 write、禁止其批准 PR 审查，三个 workflow 内仍各自声明最小权限。**`main` 尚未配置 branch protection，是待办。** 新片发布提交与验证结果见下方。
-- **Release v1.2.0**：`v1.2.0` 含 `open-gala-2027-call.mp4`（8,698,907 字节，SHA-256 `ac4c004ef029e249376fdcdac2fb0f89c70ca7763b33560562d39a9c2a7018d1`）、`open-gala-2027-poster.jpg`（311,750 字节，SHA-256 `e5ec79bcdf6c43b0354be4f837f6fef76dbd6399687c0c58bdd9532722f9df32`）与 `SHA256SUMS.txt`。公开下载回拉校验与旧版撤回结果待本轮发布后补记。
+- **本地测试**：`python -m unittest discover -s tests -q` 62 项全部通过（含 PR 文件名 Markdown/HTML 注入回归测试）；`compileall`、`node --check site/assets/app.js`、`git diff --check` 通过；`python scripts/audit_frozen.py --output-dir .` 输出“尚未冻结，本次定时运行不做任何修改”。**尚无外部真实 PR，`validate-pr` 的首次 live 运行仍待真实投稿验证。**
+- **仓库**：`kanghelyu/open-gala-2027` 为公开仓库，默认分支 `main`，已启用 Issues（Wiki、Discussions 关闭），`allow_auto_merge=false`。仓库默认 workflow 权限为 read-only；为让 `scheduled-review` 将来能推送冻结产物，已设为 write、禁止其批准 PR 审查，三个 workflow 内仍各自声明最小权限。**`main` 尚未配置 branch protection，是待办。** v1.2.0 文案、规则、站点与文档提交 `a5b79119ff56e649b018aa1c0bb615e8724278ad` 已推送 `origin/main`，tag `v1.2.0` 指向该提交。
+- **Release v1.2.0**：`v1.2.0` 含 `open-gala-2027-call.mp4`（8,698,907 字节，SHA-256 `ac4c004ef029e249376fdcdac2fb0f89c70ca7763b33560562d39a9c2a7018d1`）、`open-gala-2027-poster.jpg`（311,750 字节，SHA-256 `e5ec79bcdf6c43b0354be4f837f6fef76dbd6399687c0c58bdd9532722f9df32`）与 `SHA256SUMS.txt`（182 字节；文件自身 SHA-256 `fa48daaf0c89a895d2549fbd62e15d55a6ab7d27a85ffd8751b27bfad2437789`）。已从公开 Release URL 重新下载三件资产：mp4、poster 的字节数与 SHA-256 均与本地一致，`SHA256SUMS.txt` 两行也完全一致。旧版 Release v1.1.0 与标签已删除，v1.1.0/v1.0.0 旧页面返回 404；现在只有 v1.2.0 一个 Latest Release。
 - **00:00 开审口径与调度**：仓库 `scheduled-review.yml` 的 cron 为 `0 16 * * *` UTC（= Asia/Shanghai 每日 00:00）；截止线 2027-01-09 23:59:59 +08 后进入审核。DSH 会话定时提示为 2027-01-10 00:05 +08，只作辅助值守，不是自动审核依赖。
-- **尚未完成/不可吹的部分**：分支保护、正式招募 3+1 评委与权利/播出团队、真实 PR 的 live 校验、2027-01-10 的实际定时冻结、4 小时节目与 2027-04-01 的放映都还没发生；本页只记录已测到的事实。Pages 新版本部署与 Actions 新一次的截止前预检，待本轮推送后补记。
+- **Pages 新版本部署**：提交 `a5b7911` 的 Pages workflow run `50656273385` 完成且成功。线上首页 <https://kanghelyu.org/open-gala-2027/> 返回 HTTP 200，实测包含「缺的不只是 AI，还有你」「v1.2.0」「80.7 秒」「2027-01-10 00:00」「AI 来整活，真人也欢迎」，不再含旧 v1.1.0 链接；页面引用的 `app.js`、`style.css`、`favicon.svg`、v1.2.0 视频下载链接和 Release 标签页均返回 HTTP 200；`raw.githubusercontent.com` 上的 README 也可读取。
+- **Actions 截止前预检**：在 `a5b7911` 上手动触发 `scheduled-review.yml`，run `50656409760`（workflow_dispatch）完成且成功；唯一 job「Freeze once, then audit」及全部步骤（可信默认分支 checkout、冻结幂等 no-op、审核前验证等）均成功，没有产生冻结提交。
+- **尚未完成/不可吹的部分**：分支保护、正式招募 3+1 评委与权利/播出团队、真实 PR 的 live 校验、2027-01-10 的实际定时冻结、4 小时节目与 2027-04-01 的放映都还没发生；本页只记录已测到的事实。
 
 > 一句话：**公开收，按时封，认真评，每秒算明白。缺的不只是 AI，还有你。**
 

@@ -67,7 +67,7 @@
 | --- | --- |
 | 已发布站点大小建议 ≤ 1 GB；月带宽软限制约 100 GB；每小时构建软限制约 10 次；部署/构建有超时；不适用于主要商业/SaaS 用途。 | 站点是纯静态、自包含 HTML/CSS/JS + inline SVG，**无视频、无外部字体 CDN、无重型库、无统计 SDK**；全部资源合计控制在几百 KB 级。视频观看/直播走外部平台/组织者播放页，不占 Pages 带宽。 |
 | GitHub Pages 可能因用量/条款/配置/仓库可见性等原因暂时不可用；不提供可用性 SLA。 | 不把 Pages 当唯一真相/唯一入口：规则以仓库文本为准；放映页/节目单/入口至少有一份离线/异地备份；README 与站点互相链接；页面加载 `review/queue.json` 失败时展示静态说明与仓库链接（“以仓库文件为准”）。 |
-| Pages 需要 `pages: write` 与 `id-token: write` 权限、`configure-pages`/`upload-pages-artifact`/`deploy-pages`；部署来源需设为 GitHub Actions（仓库设置，首次由人配置）；fork PR 不应触发部署。 | `pages.yml` 仅 `push` 到 `main` 的 `site/**`/`.github/workflows/pages.yml` 与 `workflow_dispatch` 触发；不监听 PR；权限限定；并发组避免重叠。**已上线**：2026-12-20 通过 REST `POST repos/kanghelyu/open-gala-2027/pages` 设置 `build_type=workflow`；2026-12-21 v1.1.0 的 push `260b5c6` 触发 pages run **50649921310** 完成且成功，Build 与 Deploy 均通过。 |
+| Pages 需要 `pages: write` 与 `id-token: write` 权限、`configure-pages`/`upload-pages-artifact`/`deploy-pages`；部署来源需设为 GitHub Actions（仓库设置，首次由人配置）；fork PR 不应触发部署。 | `pages.yml` 仅 `push` 到 `main` 的 `site/**`/`.github/workflows/pages.yml` 与 `workflow_dispatch` 触发；不监听 PR；权限限定；并发组避免重叠。**已上线**：2026-12-20 通过 REST `POST repos/kanghelyu/open-gala-2027/pages` 设置 `build_type=workflow`；2026-12-21 v1.2.0 的 push `a5b7911` 触发 pages run **50656273385** 完成且成功，Build 与 Deploy 均通过（上一轮 v1.1.0 的 push `260b5c6` 的 run 50649921310 亦成功）。 |
 | 自定义域名/HTTPS 证书需要额外配置，非必需。 | 实际情况：账号已配置自定义域名 `kanghelyu.org`，新建 project Pages 返回 `html_url=https://kanghelyu.org/open-gala-2027/`、证书 approved；我们没有手写 CNAME 或改 DNS，路径由 GitHub Pages 托管。canonical、OG 图、README 与文档链接使用实际地址 `https://kanghelyu.org/open-gala-2027/`；`https://kanghelyu.github.io/open-gala-2027/` 会重定向到该地址（仍可工作）。 |
 
 **Pages 地址现状（2026-12-20 23:37 +08 上线后实测）**：`https://kanghelyu.org/open-gala-2027/` 返回 HTTP 200，`https://kanghelyu.github.io/open-gala-2027/` 跟随重定向后同样 200；站点 CSS/JS/海报与 `main` 上的 `review/queue.json` raw 地址均返回 200。`https://github.com/kanghelyu/open-gala-2027` 为公开仓库，Issues 开启；Discussions、Wiki 关闭。
@@ -79,7 +79,7 @@
 | 视频太大不能进 GitHub | YAML 只有 `video_url`/可选 `download_url`，无二进制字段；模板/规则/README 反复说明；`.gitignore` 排除媒体/匿名副本/虚拟环境 | 外链平台可用性、地区/登录限制需人工抽检；GitHub 无法替作者托管视频 |
 | 表单恶意/畸形 | strict schema、64 KiB 上限、UTF-8、`safe_load` + 重复键拒绝、未知字段拒绝、仅静态 URL 检查、无网络/无代码执行；错误不反射原始敏感值 | 需持续跑单元测试；REST 拉取需在 live 首次验证 |
 | Fork PR 提权 | 校验 workflow 用 `pull_request` + 显式 base checkout；冻结 workflow 只跑 `main` 上的可信代码；`pull_request_target` 一律不用 | 合并前由 root 按 GitHub 安全清单复审 workflow YAML 与仓库 Actions 设置 |
-| 定时任务漏跑/延迟 | 截止只认 `created_at`；工作流可 `workflow_dispatch`；冻结逻辑幂等且不覆盖；1/10 后人工检查；冻结后 `audit_frozen.py` 只读核对 | v1.1.0 上线后已手动 `workflow_dispatch` 预检：run **50650155505**（head `260b5c6`）完成且成功，全部 job steps 成功，截止前 no-op、未产生冻结提交。**真实截止线冻结要到 2027-01-10 00:00 后由 schedule 触发或人工补跑**；DSH 会话定时任务 active，2027-01-10 00:05 +08 触发，只作辅助值守，不把提醒当项目自动化依赖 |
+| 定时任务漏跑/延迟 | 截止只认 `created_at`；工作流可 `workflow_dispatch`；冻结逻辑幂等且不覆盖；1/10 后人工检查；冻结后 `audit_frozen.py` 只读核对 | v1.2.0 上线后已手动 `workflow_dispatch` 预检：run **50656409760**（head `a5b7911`）完成且成功，唯一 job 的全部 steps 成功，截止前 no-op、未产生冻结提交（上一轮 run 50650155505、head `260b5c6` 亦成功）。**真实截止线冻结要到 2027-01-10 00:00 后由 schedule 触发或人工补跑**；DSH 会话定时任务 active，2027-01-10 00:05 +08 触发，只作辅助值守，不把提醒当项目自动化依赖 |
 | 60 天无活动自动禁用 | 报名期仅约 3 周；活动期持续更新；1/10 后不再依赖每日写库 | 仓库需保持活跃；首次上线/合并后人工确认 schedule 存在 |
 | Release/附件当 CDN | 明确不作为投稿视频的托管/CDN；本项目自己约 8.7 MB 的邀请函作为单个 Release 资产，投稿视频仍只留作者外链与组织者归档 | 邀请函 v1.2.0 已发布并实测下载；归档基础设施尚未选型/未搭建；需预算/权限/备份；不放在本仓库 |
 | 仓库膨胀 | 纯文本资产、每文件限额、`review/anonymized/` 忽略、`work/` 忽略；发布负责人定期 `git count-objects -vH` 检查 | 若误提交大文件需 BFG/重写历史，需谨慎并公告；当前无大文件 |
