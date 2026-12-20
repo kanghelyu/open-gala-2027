@@ -1,0 +1,96 @@
+# =============================================================================
+# 2027 开源村晚 · 节目报名表模板（schema version 1；TERMS v1.0）
+# =============================================================================
+# 怎么用：
+#   1. 在 GitHub 网页打开本仓库 → Add file → Create new file
+#   2. 文件名填 submissions/<你的GitHub用户名>.yml（例如 submissions/octocat.yml）
+#   3. 复制本文件全部内容，按下面注释填写；不要改字段名、不要删除必填字段
+#   4. 点 "Propose new file" → "Create pull request"
+#   5. 只改这一个文件。视频不要上传到 GitHub，填公开可访问的 https 链接即可。
+#
+# 注意：
+#   - 这是公开仓库，PR 内容所有人可见。不要填手机号、住址、身份证号、私人邮箱。
+#   - 一个 GitHub 账号只能有一个有效报名；截止前可在同一个 PR 里修改。
+#   - 所有字段都会被视为不可信数据，只做格式校验；不执行、不访问其中链接。
+#   - 详细规则：docs/RULES.md、TERMS.md；审核方式：docs/REVIEW.md。
+#   - 截止时间：2027-01-09 23:59:59（北京时间）。以 GitHub 服务器记录的 PR created_at 为准。
+# =============================================================================
+
+# 必填。固定填整数 1（schema 版本，不要加引号）。
+version: 1
+
+# 必填。固定填字符串 "1.0"（你同意 TERMS.md v1.0 的版本号；必须带引号）。
+terms_version: "1.0"
+
+# 必填。节目名称，1–80 个字符；纯文本，不要写换行。
+title: "我的村晚节目"
+
+# 必填。你的 GitHub 账号与公开显示名（显示名 1–40 个字符）。
+author:
+  # 必须和 PR 作者、报名表文件名一致（不区分大小写）。
+  github: "your-github-login"
+  display: "你的公开显示名"
+
+# 必填。你申报的节目完整时长，整数秒，范围 30–900（30 秒到 15 分钟）。
+# 请如实填写；最终入选后需交可核验时长的母版。
+declared_duration_seconds: 180
+
+# 必填。视频的公开 https 链接（B 站 / YouTube / Vimeo / 自有站点等，公开可观看）。
+# 不要填 http、localhost、内网地址或带账号密码的链接。
+video_url: "https://example.com/your-video"
+
+# 可选。可供下载/审阅的公开 https 链接；没有就留空字符串 "" 或整行删除。
+download_url: ""
+
+# 必填。主要语言："zh"（中文）或 "other"（其他）。
+language: "zh"
+
+# 必填。固定填 "CC-BY-SA-4.0"（不得改成其他许可）。
+license: "CC-BY-SA-4.0"
+
+# ---- 权利与合规声明（全部必填；符合事实才填 true）----
+# 必填 true：本节目是原创 / 新作，不是搬运、切片或重传他人完整节目。
+original_work: true
+
+# 必填 true：你拥有或已取得视频、画面、音乐、字体、商标、声音/肖像等全部所需权利；
+# 同意按 TERMS.md 授予主办方审核、存档、汇编、放映、传播等非独占许可。
+rights_affirmed: true
+
+# 必填 true：不含未授权第三方素材；所有第三方素材已在下方的 third_party_assets 完整披露。
+no_unauthorized_third_party: true
+
+# 必填 true：不含他人隐私、未同意的个人信息、人肉、骚扰、仇恨、泄密等内容。
+privacy_affirmed: true
+
+# 必填。是否有未成年人出镜（含可识别的未成年人）。
+minors_appear: false
+# 必填。minors_appear 为 true 时必须为 true（已取得监护人同意）；为 false 时填 false。
+guardian_consent: false
+
+# 必填。AI 辅助披露；used 为 true 时 tools 与 details 都必须非空；used 为 false 时两者都留空字符串。
+ai_assisted:
+  used: false
+  tools: ""
+  details: ""
+
+# 必填。第三方素材清单；没有就写 []。每项需 name / source / license 三个字段。
+# 例：
+# third_party_assets:
+#   - name: "背景音乐：某曲"
+#     source: "https://example.com/music-source"
+#     license: "CC BY 4.0（或已获作者书面授权，注明凭证）"
+third_party_assets: []
+
+# ---- 节选授权（可选）----
+# 默认 false = 不允许任何裁剪/节选，只能用完整作品；true 时必须同时填 excerpt_length_seconds（30–声明时长）。
+# 即使授权，主办方也没有义务节选，只会在完整作品排不下时按规则使用。
+excerpt_permission: false
+excerpt_length_seconds: null
+
+# 可选。内容提示 / 观看提醒（≤500 字），如闪烁画面、较大音量、方言等；不要填个人隐私。
+content_notes: ""
+
+# 可选，不推荐：公开 PR 中留邮箱会被所有人看到；建议留空并用 GitHub Issue 联系。
+# 若填写必须为有效邮箱；contact_public 为 true 表示你同意公开此邮箱。
+contact_email: ""
+contact_public: false

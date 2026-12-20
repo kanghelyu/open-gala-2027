@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 投稿指南（3 分钟交报名表）
+    url: https://github.com/kanghelyu/open-gala-2027/blob/main/submissions/README.md
+    about: 用 GitHub 网页新建 submissions/<你的用户名>.yml 并开 PR；不要上传视频。
+  - name: 安全 / 隐私问题（非公开）
+    url: https://github.com/kanghelyu/open-gala-2027/security/advisories/new
+    about: 涉及人身安全、未成年人、未公开个人数据或敏感漏洞时，请勿公开发 Issue；使用 GitHub Security 私下报告。

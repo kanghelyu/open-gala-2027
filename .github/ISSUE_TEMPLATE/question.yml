@@ -1,0 +1,51 @@
+name: 问题 / Question
+description: 对投稿流程、规则、资格或技术问题提问。请勿公开发布隐私、未打码未成年人信息或未公开证据。
+title: "[问题] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你关心 **2027 开源村晚**。提交前请先读 [README](https://github.com/kanghelyu/open-gala-2027/blob/main/README.md)、[TERMS.md](https://github.com/kanghelyu/open-gala-2027/blob/main/TERMS.md) 和 [docs/RULES.md](https://github.com/kanghelyu/open-gala-2027/blob/main/docs/RULES.md)。
+
+        **这不是投稿入口。** 投稿请用仓库的 `Add file → Create new file` 新建 `submissions/<你的GitHub用户名>.yml` 并开 PR。
+
+        ⚠️ Issue 是公开的。**不要**在这里写手机号、住址、身份证号、私人邮箱、未成年人可识别信息、未公开的举报证据或他人隐私。涉及安全/隐私的紧急问题请使用仓库的 Security → Report a vulnerability。
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 你的问题属于哪类？
+      options:
+        - 投稿流程 / GitHub 操作
+        - 规则、资格或截止时间
+        - 视频播放、链接或母版
+        - 权利、署名、节选授权
+        - 隐私、安全或举报
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: related
+    attributes:
+      label: 相关 PR 编号或链接（可选）
+      placeholder: 例如 #12 或 https://github.com/kanghelyu/open-gala-2027/pull/12
+      description: 若问题与某个已提交 PR 有关，请填写编号；不要重复粘贴个人资料。
+  - type: textarea
+    id: question
+    attributes:
+      label: 请描述你的问题
+      description: 告诉我们你看到了什么、期望发生什么、已经尝试过什么。不要粘贴私密信息或他人的个人信息。
+      placeholder: 我在……时遇到……；我期望……；我已尝试……
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已确认这条 Issue 不含手机号、住址、身份证号、私人邮箱、未同意的个人信息、未成年人可识别信息或他人隐私。
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        维护者会尽力回复，但不保证时限，也不对任何具体投稿的入选作承诺。评分与资格决定以 [docs/RULES.md](https://github.com/kanghelyu/open-gala-2027/blob/main/docs/RULES.md) 与 [TERMS.md](https://github.com/kanghelyu/open-gala-2027/blob/main/TERMS.md) 为准。

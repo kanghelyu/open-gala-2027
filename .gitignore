@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local secrets / private review material (never commit)
+.env
+.env.*
+review/private/
+review/anonymized/
+*.pem
+*.key
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Never commit submission or show binaries to this repository.
+# Videos live at public external URLs; masters go to the organizer's archive.
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+*.wav
+*.flac
+*.mp3
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Local scratch
+.tmp/
+tmp/

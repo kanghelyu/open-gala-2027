@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 开源村晚 · 四小时，一百二十个有效 PR，最多四十个节目。</title>
+  <meta name="description" content="2027 开源村晚是一个公开征稿的独立线上村晚：提交一个 GitHub PR 和一份 YAML 报名表，视频放在公开链接。最多 120 个有效 PR 进入评审，最多 40 个节目，2027-04-01 20:00（北京时间）线上放映，目标 4:00:00。">
+  <meta name="theme-color" content="#a92218">
+  <link rel="canonical" href="https://kanghelyu.github.io/open-gala-2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="2027 开源村晚">
+  <meta property="og:title" content="2027 开源村晚 · 这口锅，咱自己颠。">
+  <meta property="og:description" content="公开征稿中：一张报名表、一个 GitHub PR、一个公开视频链接。最多 40 个节目，目标 4:00:00 线上放映。不是总台春晚，是咱自己的村晚。">
+  <meta property="og:url" content="https://kanghelyu.github.io/open-gala-2027/">
+  <meta property="og:image" content="https://kanghelyu.github.io/open-gala-2027/assets/film-poster.jpg">
+  <meta property="og:image:alt" content="2027 开源村晚节目征集说明片的片尾画面：四小时怎么凑？3 分钟听曼波算完账。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kanghelyu.github.io/open-gala-2027/assets/film-poster.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <div class="top-strip" id="top">
+    <div class="wrap top-strip-inner">
+      <p><span class="live-dot" aria-hidden="true"></span> <span id="top-status">公开征稿中 · 2026.12.20 — 2027.01.09 23:59:59（北京时间）</span></p>
+      <a href="#risks">不是总台春晚，是咱自己的村晚 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="2027 开源村晚 · 回到顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="44" height="44" rx="11" fill="#b3261b"/>
+            <path d="M24 8c4.2 6.6 8.4 9.3 8.4 15.4A8.4 8.4 0 0 1 24 32a8.4 8.4 0 0 1-8.4-8.6c0-3.1 1.7-5.5 4.3-7.6.1 3 .9 4.4 2.7 5.6-.8-4.6.2-8.9 1.4-13.4Z" fill="#f7edda"/>
+            <path d="M12.5 35.6c4.2-2 7.7-3 11.5-3s7.3 1 11.5 3" fill="none" stroke="#e3b35c" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16.5 40.3c2.7-.8 5-1.2 7.5-1.2s4.8.4 7.5 1.2" fill="none" stroke="#e3b35c" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-cn">开源村晚</span>
+          <span class="brand-en">OPEN GALA · 2027</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#film">说明片</a>
+        <a href="#numbers">硬数字</a>
+        <a href="#rules">四条规矩</a>
+        <a href="#how">怎么玩</a>
+        <a href="#submit">交表</a>
+        <a href="#rubric">怎么评</a>
+        <a href="#timeline">时间表</a>
+        <a href="#risks">丑话</a>
+      </nav>
+
+      <a class="btn btn-small btn-ink header-cta" id="header-cta" href="https://github.com/kanghelyu/open-gala-2027/new/main?filename=submissions%2Fmy-login.yml" rel="noopener">
+        交报名表 <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-sun" aria-hidden="true"></div>
+      <span class="spark spark-1" aria-hidden="true">✦</span>
+      <span class="spark spark-2" aria-hidden="true">✦</span>
+      <span class="spark spark-3" aria-hidden="true">✦</span>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span> OPEN CALL · 公开征集节目</p>
+
+          <h1 id="hero-title">
+            <span class="hero-year">2027</span>
+            <span class="hero-name">开源村晚</span>
+          </h1>
+
+          <p class="hero-slogan">这口锅，<em>咱自己颠。</em></p>
+
+          <p class="hero-tagline">四小时，一百二十个有效 PR，最多四十个节目。</p>
+
+          <p class="hero-lead">不拼流量，不看出身，也不比谁的设备更贵。把节目放在公开链接，把一页报名表从公开 PR 递进来——三位人类评委会认真看；时间到了，咱就开席。</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" id="hero-cta" href="https://github.com/kanghelyu/open-gala-2027/new/main?filename=submissions%2Fmy-login.yml" rel="noopener">
+              去 GitHub 交报名表 <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#how">先看怎么玩</a>
+          </div>
+          <p class="hero-micro">报名截止 2027.01.09 23:59:59（北京时间）· 只交一个 YAML 文件，视频不用上传 · 新文件链接会把名字预填成 <code>my-login.yml</code>，记得改成你的 GitHub 用户名</p>
+        </div>
+
+        <div class="hero-art">
+          <div class="poster-wrap">
+            <svg class="lantern lantern-a" viewBox="0 0 90 160" aria-hidden="true" focusable="false">
+              <path d="M45 0V25" stroke="#1d1915" stroke-width="2"/>
+              <rect x="30" y="23" width="30" height="8" rx="2" fill="#1d1915"/>
+              <path d="M45 31C16 40 10 82 18 108c6 20 16 27 27 27s21-7 27-27c8-26 2-68-27-77Z" fill="#c22a1e" stroke="#1d1915" stroke-width="2"/>
+              <path d="M45 31c-9 20-12 65 0 104M45 31c9 20 12 65 0 104" fill="none" stroke="#e7b25c" stroke-width="1.5" opacity=".85"/>
+              <rect x="24" y="37" width="42" height="5" rx="2.5" fill="#e7b25c" stroke="#1d1915" stroke-width="1"/>
+              <rect x="24" y="118" width="42" height="6" rx="2" fill="#1d1915"/>
+              <path d="M45 132v12" stroke="#1d1915" stroke-width="2"/>
+              <path d="M39 144h12l-2 4 2 5H39l2-5Z" fill="#e7b25c" stroke="#1d1915" stroke-width="1"/>
+              <text x="45" y="88" text-anchor="middle" font-size="23" font-weight="900" fill="#f8efdc" font-family="Songti SC, STSong, SimSun, serif">晚</text>
+            </svg>
+
+            <div class="ticket" role="group" aria-label="2027 开源村晚节目单预览">
+              <div class="ticket-top">
+                <span>村晚节目单</span>
+                <span>NO. 2027</span>
+              </div>
+              <p class="ticket-title">四小时，<br>等你来凑桌。</p>
+              <p class="ticket-sub">2027 开源村晚 · 独立线上放映</p>
+
+              <div class="ticket-time">
+                <div class="ticket-time-top">
+                  <span>目标时长</span>
+                  <span>30 FPS · 排到帧</span>
+                </div>
+                <strong>4:00:00</strong>
+                <span class="ticket-time-meta">14,400 秒 / 432,000 帧</span>
+              </div>
+
+              <dl class="ticket-rows">
+                <div><dt>开席</dt><dd>2027.04.01 · 20:00</dd></div>
+                <div><dt>席位</dt><dd>最多 40 个节目</dd></div>
+                <div><dt>门票</dt><dd>公开看，不收钱</dd></div>
+                <div><dt>节目</dt><dd id="ticket-program">还差一个你</dd></div>
+              </dl>
+
+              <div class="ticket-foot">
+                <span class="barcode" aria-hidden="true"></span>
+                <span>ADMIT ONE · 线上入席</span>
+              </div>
+            </div>
+
+            <div class="seal" aria-hidden="true">
+              <span id="seal-text">征稿中</span>
+              <small>OPEN · 2027</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FILM SPOTLIGHT ============================== -->
+    <section class="section film-spot" id="film" aria-labelledby="film-title">
+      <div class="wrap film-grid">
+        <figure class="film-figure">
+          <video class="film-video" controls preload="none" poster="assets/film-poster.jpg" width="1920" height="1080" playsinline aria-label="2027 开源村晚节目征集说明片：四小时怎么凑？先把账摊开。">
+            <source src="https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4" type="video/mp4">
+            你的浏览器不能直接播放 MP4。请<a href="https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4">打开或下载说明片（3 分钟，约 14 MB）</a>。
+          </video>
+          <figcaption>
+            <span>2027 开源村晚 · 官方节目征集说明片</span>
+            <span>03:00 · 1080p / 30fps · 中文字幕</span>
+          </figcaption>
+        </figure>
+
+        <div class="film-copy">
+          <p class="sec-kicker"><span class="sec-no">片</span> 节目征集说明片 · 3 分钟</p>
+          <h2 id="film-title">四小时怎么凑？<br>先把账摊开。</h2>
+          <p class="film-lead">这不是总台春晚，是一台公开征稿的独立线上村晚。弄不懂规则、不会写代码、怕四小时是画饼？先花三分钟，听曼波把账一笔一笔算给你听。</p>
+          <ol class="film-points">
+            <li><span>01</span><p><strong>名额有上限。</strong>最多 120 个有效 PR 进入评审，最多 40 个节目；单个节目 30 秒到 15 分钟，四小时按帧排账。</p></li>
+            <li><span>02</span><p><strong>截止不讲情面。</strong>2027-01-09 23:59:59（北京时间）之后创建的 PR 不再接收；审核从 1 月 10 日 09:00 开始。</p></li>
+            <li><span>03</span><p><strong>评委是活人。</strong>三位人类评委独立看片，100 分五个维度说清楚；分差过大或权利存疑，上第四位仲裁。</p></li>
+          </ol>
+          <div class="film-actions">
+            <a class="btn btn-primary" href="https://github.com/kanghelyu/open-gala-2027/releases/download/v1.0.0/open-gala-2027-call.mp4" rel="noopener">直接看 MP4（约 14 MB）<span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost film-ghost" href="https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.0.0" rel="noopener">Release 说明<span aria-hidden="true">↗</span></a>
+            <a class="film-text-link" href="#submit">看完啦，去交表 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="film-foot">曼波配音（MamboTTS 默认音色 · 正常语速）· 1920×1080 / 30fps · 刚好 3 分钟。用开源 Video Studio、MamboTTS、FFmpeg、Pillow 制作，字幕已烧录。</p>
+          <p class="film-transcript"><a class="film-text-link" href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/LAUNCH.md" rel="noopener">说明片完整文字稿（34 句）与制作、来源记录 <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== COUNTDOWN / QUEUE ============================== -->
+    <section class="clock-band" aria-label="征稿倒计时与公开队列状态">
+      <div class="wrap clock-grid">
+        <div class="clock-main">
+          <p class="clock-label"><span class="clock-tag" id="clock-tag">倒计时</span> <span id="count-label">距征稿截止 · 2027.01.09 23:59:59（北京时间，含此秒）</span></p>
+          <div class="countdown" aria-hidden="true">
+            <div class="count-cell"><span class="count-num" id="cd-days">00</span><span class="count-unit">天</span></div>
+            <div class="count-cell"><span class="count-num" id="cd-hours">00</span><span class="count-unit">时</span></div>
+            <div class="count-cell"><span class="count-num" id="cd-mins">00</span><span class="count-unit">分</span></div>
+            <div class="count-cell"><span class="count-num" id="cd-secs">00</span><span class="count-unit">秒</span></div>
+          </div>
+          <p class="sr-only">征稿截止时间为 2027 年 1 月 9 日 23 时 59 分 59 秒（北京时间）。当前状态与倒计时以本机时间显示，资格以 GitHub 服务器记录为准。</p>
+          <p class="clock-note" id="countdown-note" aria-live="polite">征稿进行中。截止时间为 2027-01-09 23:59:59（北京时间）；资格只看 PR 的服务器 created_at，而不是本机时间或工作流运行时间。</p>
+          <noscript><p class="clock-note">脚本未启用：截止时间为 2027-01-09 23:59:59（北京时间）。当前状态以仓库 review/STATUS.md 和 GitHub Pull requests 为准。</p></noscript>
+        </div>
+
+        <div class="queue-card">
+          <p class="queue-label">公开队列状态 <span class="queue-live">PUBLIC QUEUE</span></p>
+          <p class="queue-state"><span class="status-dot" id="queue-dot" aria-hidden="true"></span><span id="queue-status" role="status" aria-live="polite">征稿中 · 尚未冻结</span></p>
+          <p class="queue-detail" id="queue-detail" aria-live="polite">尚未冻结：这里不是实时报名计数；正式名单将在 2027-01-10 09:00（北京时间）冻结后公开。</p>
+          <p class="queue-updated"><a href="https://github.com/kanghelyu/open-gala-2027/pulls" rel="noopener">公开 PR 列表 <span aria-hidden="true">↗</span></a><span class="queue-sep" aria-hidden="true">·</span><a href="https://github.com/kanghelyu/open-gala-2027/blob/main/review/queue.json" rel="noopener">review/queue.json <span aria-hidden="true">↗</span></a><span class="queue-sep" aria-hidden="true">·</span><a href="https://github.com/kanghelyu/open-gala-2027/blob/main/review/STATUS.md" rel="noopener">STATUS.md <span aria-hidden="true">↗</span></a><span class="queue-sep" aria-hidden="true">·</span><span id="queue-updated">以仓库文件为准</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== NUMBERS ============================== -->
+    <section class="section numbers" id="numbers" aria-labelledby="numbers-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker"><span class="sec-no">01</span> 硬数字</p>
+            <h2 id="numbers-title">四小时是目标，<br>名额是硬顶。</h2>
+          </div>
+          <p class="sec-lead">先把最容易被含糊过去的数字摆上桌。它们不是宣传口号，而是要写进校验、冻结和排播表的边界。做得少，也要做得真。</p>
+        </header>
+
+        <div class="num-grid">
+          <article class="num-card num-card--ink">
+            <p class="num-figure">120<small>个</small></p>
+            <h3>有效 PR 进入评审</h3>
+            <p>容量是硬顶，不是流量目标。按 GitHub 服务器 <code>created_at</code> 先到先得；超出的有效投稿列候补。无效、草稿、关闭、迟到的不占位。</p>
+          </article>
+          <article class="num-card">
+            <p class="num-figure">30–900<small>秒</small></p>
+            <h3>每个节目的完整长度</h3>
+            <p>30 秒的灵光一现能来，15 分钟的完整小戏也能来。按你申报的完整时长审、按完整时长排，不按“切片好看”来偏袒。</p>
+          </article>
+          <article class="num-card">
+            <p class="num-figure">≤ 40<small>个</small></p>
+            <h3>最终入选节目</h3>
+            <p>最多，不是必须凑满。宁缺毋滥，也不拿凑数作品填场。入选节目总时长须 ≥180 分钟且 ≥12 件，原创补位 ≤60 分钟。</p>
+          </article>
+          <article class="num-card num-card--red">
+            <p class="num-figure">4:00:00</p>
+            <h3>目标放映时长</h3>
+            <p>等于 14,400 秒、432,000 帧（30 fps）。四幕各 3,600 秒，节目尽量不跨幕，最后按帧核对节目单、EDL 与成片。</p>
+          </article>
+        </div>
+
+        <div class="formula">
+          <span class="formula-main"><b>4 小时</b> = 14,400 秒 = 432,000 帧 <span class="at">@ 30 fps</span></span>
+          <span class="formula-side">若满 40 席，算术平均每席 360 秒；只是算数，不是配额。目标时长 4:00:00；若排播核验后不得不调整，以 3/1 正式节目单为准。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== RULES ============================== -->
+    <section class="section rules" id="rules" aria-labelledby="rules-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--light">
+          <div>
+            <p class="sec-kicker"><span class="sec-no">02</span> 四条死规矩</p>
+            <h2 id="rules-title">红线就四条，<br>谁也别绕。</h2>
+          </div>
+          <p class="sec-lead">热闹可以商量，边界不商量。报名前花两分钟看完；有疑问先开 Issue 问，不要靠猜。</p>
+        </header>
+
+        <div class="rule-grid">
+          <article class="rule">
+            <div class="rule-head"><span class="rule-no">01</span><span class="rule-icon" aria-hidden="true">量</span></div>
+            <h3>容量 · 120 个有效 PR</h3>
+            <p>只有前 120 个有效 PR 进入评审。一个 GitHub 账号只算一份；同一账号更晚的有效 PR 记重复，不占额外名额。无效、草稿、关闭、迟到的不消耗名额。候补按顺位，不自动进场。</p>
+          </article>
+          <article class="rule">
+            <div class="rule-head"><span class="rule-no">02</span><span class="rule-icon" aria-hidden="true">时</span></div>
+            <h3>截止 · 2027-01-09 23:59:59</h3>
+            <p>北京时间，含此秒。只看 PR 的 GitHub 服务器 <code>created_at</code>：不看你的本机时钟，不看 PR 的 <code>updated_at</code>，也不看冻结脚本几点跑。迟到永不补收；调度延迟不放宽边界。</p>
+          </article>
+          <article class="rule">
+            <div class="rule-head"><span class="rule-no">03</span><span class="rule-icon" aria-hidden="true">信</span></div>
+            <h3>信任 · 原创、有权利、说实话</h3>
+            <p>节目须为原创或拥有完整所需权利的新作；音乐、字体、画面、声音/肖像、AI 辅助与第三方素材都要如实披露。三位人类评委独立打分、回避利益冲突；<strong>没有 AI 创意评分</strong>。强制失格线见完整规则。</p>
+          </article>
+          <article class="rule">
+            <div class="rule-head"><span class="rule-no">04</span><span class="rule-icon" aria-hidden="true">帧</span></div>
+            <h3>时长 · 30–900 秒，不默剪</h3>
+            <p>节目 30–900 秒，最多 40 个入选，目标 4:00:00。完整作品优先；只有你明确填写 <code>excerpt_permission: true</code> 并给出授权长度，才可能用恰好那么长的节选代替。绝不静默裁剪、改速、替换配乐或注水。</p>
+          </article>
+        </div>
+
+        <div class="rule-foot">
+          <p><span aria-hidden="true">※</span> 不算数的：你的本机时间、PR 的更新时间、口头承诺、粉丝数、设备价格、谁的吆喝响。</p>
+          <a class="text-link text-link--light" href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/RULES.md" rel="noopener">完整规则、候补、撤回与更正流程 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HOW IT WORKS ============================== -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker"><span class="sec-no">03</span> 五步走完</p>
+            <h2 id="how-title">从一张表，<br>到一台村晚。</h2>
+          </div>
+          <p class="sec-lead">流程尽量短，账尽量明白。格式交给机器核对，好不好看、有没有意思，交给人类评委。</p>
+        </header>
+
+        <ol class="how-grid">
+          <li class="how-step">
+            <span class="how-no">01</span>
+            <h3>写一张表</h3>
+            <p>复制报名表模板，填好节目名、完整时长、公开视频链接、权利声明和节选授权。</p>
+            <p class="how-small">文件：<code>submissions/&lt;你的GitHub用户名&gt;.yml</code></p>
+          </li>
+          <li class="how-step">
+            <span class="how-no">02</span>
+            <h3>提一个 PR</h3>
+            <p>只新增或修改这一个 YAML，提交 Pull Request。不要夹带视频、压缩包、脚本或其他文件改动；不要自己合并。</p>
+            <p class="how-small">视频放外部公开链接，不放仓库。 <a href="https://github.com/kanghelyu/open-gala-2027/pulls" rel="noopener">浏览公开 PR 列表 <span aria-hidden="true">↗</span></a></p>
+          </li>
+          <li class="how-step">
+            <span class="how-no">03</span>
+            <h3>机器先验格式</h3>
+            <p>只读检查核对字段、链接格式、时长、文件名和 PR 作者。红了就在同一个 PR 里改；它不替评委看片，也不打分。</p>
+            <p class="how-small">格式通过 ≠ 获得名额；以冻结清单为准。</p>
+          </li>
+          <li class="how-step">
+            <span class="how-no">04</span>
+            <h3>按时冻结</h3>
+            <p>2027-01-10 09:00 后，可信定时任务按 <code>created_at</code> 快照所有 PR：前 120 个有效稿进评审，其余候补；之后不再收新稿。</p>
+            <p class="how-small">认 GitHub 服务器的时间，不认你那边的“还来得及”。</p>
+          </li>
+          <li class="how-step">
+            <span class="how-no">05</span>
+            <h3>人来看，开席</h3>
+            <p>三位人类评委独立评分；必要时第四位仲裁。1/20 盘点素材，3/1 公布节目单与评分表，4/1 20:00 线上放映。</p>
+            <p class="how-small">最多 40 个节目；目标时长 4:00:00。</p>
+          </li>
+        </ol>
+
+        <div class="how-foot">
+          <p>这中间没有“报名费”“保过名额”或“内部推荐”。任何打着村晚名义收费、卖名额的，都不是我们。</p>
+          <a class="text-link" href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/PLAN.md" rel="noopener">想看完整执行计划、排期与风险 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SUBMIT ============================== -->
+    <section class="section submit" id="submit" aria-labelledby="submit-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker"><span class="sec-no">04</span> 怎么交 · 约 3 分钟</p>
+            <h2 id="submit-title">不用会写代码，<br>会复制粘贴就行。</h2>
+          </div>
+          <p class="sec-lead">报名表就是一段纯文本，不是编程考试。准备好一个能公开播放的视频链接，剩下的按下面四步走。</p>
+        </header>
+
+        <div class="submit-grid">
+          <div class="click-wrap">
+            <ol class="click-steps">
+              <li>
+                <span class="click-no">01</span>
+                <div>
+                  <h3>复制模板</h3>
+                  <p>打开 <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/submissions/_template.yml" rel="noopener">submissions/_template.yml</a>，点右上角复制按钮（或打开 Raw 后全选复制）。模板里的中文注释就是填写说明。</p>
+                </div>
+              </li>
+              <li>
+                <span class="click-no">02</span>
+                <div>
+                  <h3>新建你自己的文件</h3>
+                  <p>回到仓库首页，点 <strong>Add file → Create new file</strong>。文件名写 <code>submissions/&lt;你的GitHub用户名&gt;.yml</code>，把模板内容粘贴进去。也可以点 <a href="https://github.com/kanghelyu/open-gala-2027/new/main?filename=submissions%2Fmy-login.yml" rel="noopener">这个带预填文件名的入口</a>，再把 <code>my-login</code> 改成你的登录名。</p>
+                </div>
+              </li>
+              <li>
+                <span class="click-no">03</span>
+                <div>
+                  <h3>照实填完</h3>
+                  <p>至少填对：<code>title</code>、<code>author.github</code>（与文件名、PR 作者一致）、<code>declared_duration_seconds</code>（30–900 的整数秒）、<code>video_url</code>、权利与 AI/第三方素材声明。不确定的字段，先看 <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/RULES.md" rel="noopener">完整规则</a>，别乱填。</p>
+                </div>
+              </li>
+              <li>
+                <span class="click-no">04</span>
+                <div>
+                  <h3>提 PR，然后等检查</h3>
+                  <p>点绿色 <strong>Commit changes…</strong>，在 GitHub 的“Propose new file”页确认只改了一个文件，再点 <strong>Create pull request</strong>。格式检查若标红，直接在同一个 PR 里改；截止前都可以修，不要另开一堆重复 PR。</p>
+                </div>
+              </li>
+            </ol>
+            <div class="click-actions">
+              <a class="btn btn-primary" id="submit-cta" href="https://github.com/kanghelyu/open-gala-2027/new/main?filename=submissions%2Fmy-login.yml" rel="noopener">去 GitHub 新建报名表 <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" href="https://github.com/kanghelyu/open-gala-2027/blob/main/submissions/README.md" rel="noopener">图文步骤与常见错误</a>
+            </div>
+            <p class="click-note"><strong>只动一个文件。</strong> 改 README、改规则、顺手加素材、改模板或把视频传进仓库，都会让整个 PR 格式不合格。你的 PR 不需要、也不应该被自己合并。</p>
+          </div>
+
+          <aside class="file-card" aria-label="报名表文件与字段示意">
+            <div class="file-head">
+              <span class="file-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="file-path">submissions/&lt;你的GitHub用户名&gt;.yml</span>
+              <span class="file-badge">只加这一个文件</span>
+            </div>
+            <pre class="file-code" tabindex="0" aria-label="报名表示例节选"><code><span class="c"># 文件名、author.github、PR 作者，三者要一致</span>
+<span class="k">version</span>: <span class="n">1</span>
+<span class="k">terms_version</span>: <span class="s">"1.0"</span>
+<span class="k">title</span>: <span class="s">"我的村晚节目"</span>
+<span class="k">author</span>:
+  <span class="k">github</span>: <span class="s">"your-github-login"</span>
+  <span class="k">display</span>: <span class="s">"你的公开显示名"</span>
+<span class="k">declared_duration_seconds</span>: <span class="n">180</span>  <span class="c"># 30–900 整数秒</span>
+<span class="k">video_url</span>: <span class="s">"https://…"</span>  <span class="c"># 公开、免登录</span>
+<span class="k">license</span>: <span class="s">"CC-BY-SA-4.0"</span>
+<span class="k">original_work</span>: <span class="n">true</span>
+<span class="k">rights_affirmed</span>: <span class="n">true</span>
+<span class="k">excerpt_permission</span>: <span class="n">false</span>
+<span class="k">excerpt_length_seconds</span>: <span class="n">null</span>
+<span class="k">ai_assisted</span>:
+  <span class="k">used</span>: <span class="n">false</span>
+  <span class="k">tools</span>: <span class="s">""</span>
+  <span class="k">details</span>: <span class="s">""</span>
+<span class="c"># …其余必填声明、第三方素材清单见完整模板</span></code></pre>
+            <div class="file-foot">
+              <p>公开仓库，填了就会被所有人看见。不要写手机号、住址、证件号或私人邮箱；联系用 GitHub Issue 就好。</p>
+              <div class="file-links">
+                <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/submissions/_template.yml" rel="noopener">打开完整模板 <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/TERMS.md" rel="noopener">读 TERMS v1.0 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="video-band" aria-labelledby="video-title">
+          <div class="video-copy">
+            <p class="video-kicker"><span aria-hidden="true">▶</span> 视频放哪？</p>
+            <h3 id="video-title">不放 GitHub。<br>放公开链接。</h3>
+          </div>
+          <div class="video-points">
+            <p><strong>公开的 <code>https://</code> 链接就行。</strong>B 站、YouTube、Vimeo、自有站点都可以；须无需登录、非付费墙、非私密、非仅自己可见，也别设地区限制把评委挡在门外。</p>
+            <p><strong>链接要撑到放映之后。</strong>建议至少保持到 2027-04-30；入选后按通知交可核验母版，不用把大文件塞进仓库或 Git LFS。视频换链接，截止前改同一个 PR 即可。</p>
+            <p><strong>别夹带，也别搬运。</strong>不提交视频二进制、种子、压缩包或可执行文件；不重传、切片冒充他人完整节目。第三方素材逐项填进 <code>third_party_assets</code>。</p>
+          </div>
+          <a class="video-link" href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/BROADCAST.md" rel="noopener">入选后的母版规格、帧核对与响度验收 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== RUBRIC ============================== -->
+    <section class="section rubric" id="rubric" aria-labelledby="rubric-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker"><span class="sec-no">05</span> 怎么评</p>
+            <h2 id="rubric-title">把喜欢说清楚，<br>把分打明白。</h2>
+          </div>
+          <p class="sec-lead">总分 100，五个维度。评委看的是作品本身：先看匿名副本，独立写证据，再给分；没有流量加权，也没有“AI 评委”替你闻年味。</p>
+        </header>
+
+        <div class="rubric-grid">
+          <div class="rubric-copy">
+            <div class="no-ai-note">
+              <p class="no-ai-mark">NO AI JUDGES</p>
+              <p><strong>没有自动化创意打分。</strong>脚本只核对格式、资格、冻结、名额与时间线算术；它不访问视频链接，不评价内容，更不排名。分数只来自人类评委。</p>
+            </div>
+
+            <ul class="judge-list">
+              <li><strong>三位独立。</strong>评委看匿名副本，各自写证据与分数，不互相商量；与作品有利害关系须回避。</li>
+              <li><strong>分歧大，就加一席。</strong>某作品三位评委的总分最高与最低相差 ≥20，或存在未解决的强制资格/权利标记，由第四位仲裁评委独立评分。</li>
+              <li><strong>算分。</strong>有仲裁时，取四位评委总分去掉最高、最低后的中间两个的均值；否则取三位总分的算术平均。维度分用于反馈与公开评分表；确认失格不参与排名。</li>
+              <li><strong>同分怎么排。</strong>内容创意 → 完成度与视听 → 开放与原创 → 更早的合格 PR <code>created_at</code> → 有记录的公开抽签。</li>
+            </ul>
+
+            <a class="text-link" href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/REVIEW.md" rel="noopener">评分档位、证据表与仲裁/回避细则 <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="bars" role="group" aria-label="评分维度与权重，共 100 分">
+            <div class="bar-row" style="--fill:#b3261b">
+              <div class="bar-head"><span class="bar-name">内容创意</span><span class="bar-score">30<small>分</small></span></div>
+              <div class="bar-track" aria-hidden="true"><span class="bar-fill"></span></div>
+              <p>有没有只属于你的想法、结构和视角？是真正“想出来”的节目，还是把模板套了一遍？</p>
+            </div>
+            <div class="bar-row" style="--fill:#b27a27">
+              <div class="bar-head"><span class="bar-name">完成度与视听</span><span class="bar-score">25<small>分</small></span></div>
+              <div class="bar-track" aria-hidden="true"><span class="bar-fill"></span></div>
+              <p>画面、声音、剪辑、节奏是否撑得住表达？容许朴素和生涩，但不能让技术问题盖过内容。</p>
+            </div>
+            <div class="bar-row" style="--fill:#2f5c4a">
+              <div class="bar-head"><span class="bar-name">幽默、共鸣与年味</span><span class="bar-score">20<small>分</small></span></div>
+              <div class="bar-track" aria-hidden="true"><span class="bar-fill"></span></div>
+              <p>能不能让人笑一下、想一下、点头说“这不就是我家吗”？年味是团圆的暖、生活的真，不是口号和红灯笼的堆砌。</p>
+            </div>
+            <div class="bar-row" style="--fill:#315c74">
+              <div class="bar-head"><span class="bar-name">开放与原创</span><span class="bar-score">15<small>分</small></span></div>
+              <div class="bar-track" aria-hidden="true"><span class="bar-fill"></span></div>
+              <p>是不是自己的创作？是否愿意开放共享、让别人能继续使用和改进？是否尊重开源与署名规则？</p>
+            </div>
+            <div class="bar-row" style="--fill:#4b4339">
+              <div class="bar-head"><span class="bar-name">合规与可播</span><span class="bar-score">10<small>分</small></span></div>
+              <div class="bar-track" aria-hidden="true"><span class="bar-fill"></span></div>
+              <p>权利、隐私、可公开访问与成片可播性。过线不代表保送，但缺了权利或可播性，就会被强制规则拦下。</p>
+            </div>
+            <p class="bars-foot">维度分是反馈和公开评分表的一部分；<strong>名次先按总分</strong>，再按上面的决胜顺序。完整档位描述与证据要求见评审手册。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TIMELINE ============================== -->
+    <section class="section timeline" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <div>
+            <p class="sec-kicker"><span class="sec-no">06</span> 时间表</p>
+            <h2 id="timeline-title">什么时候，<br>干什么事。</h2>
+          </div>
+          <p class="sec-lead">全部为北京时间（Asia/Shanghai）。2027 年的除夕是 2 月 5 日；我们这场独立线上放映在 4 月 1 日，别记混，也别等错。</p>
+        </header>
+
+        <div class="timeline-layout">
+          <ol class="timeline-list">
+            <li class="tl-item tl-now">
+              <time datetime="2026-12-20T00:00:00+08:00">2026.12.20</time>
+              <div><h3>征稿开门</h3><p>模板、规则、校验脚本和队列占位文件都在仓库里。当天即可提 PR。</p></div>
+            </li>
+            <li class="tl-item tl-deadline">
+              <time datetime="2027-01-09T23:59:59+08:00">2027.01.09</time>
+              <div><h3>23:59:59 截止 <span class="tl-badge">只看 created_at</span></h3><p>含此秒。此后到达的 PR 一律不进入评审；草稿、关闭、多文件、身份不符等无效 PR 不占名额。</p></div>
+            </li>
+            <li class="tl-item">
+              <time datetime="2027-01-10T09:00:00+08:00">2027.01.10</time>
+              <div><h3>09:00 开审 · 冻结队列</h3><p>可信定时任务或手动兜底快照有效 PR，按创建时间排序，前 120 个进入评审，其余候补；随后完成队列审计、匿名副本与评委培训。</p></div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-date">2027.01.12 – 02.15</span>
+              <div><h3>独立评分</h3><p>三位人类评委在匿名评审副本上独立打分、写证据；候补递补最迟到 1 月 11 日 18:00，评分开始后不再递补。</p></div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-date">2027.01.20</span>
+              <div><h3>第一次可播素材盘点</h3><p>按已冻结名单的声明时长、母版和可访问性进度做保守估计。不足 180 分钟或少于 12 件，启动缩短版、改形式或改期预案。</p></div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-date">2027.02.16 – 02.20</span>
+              <div><h3>汇总、仲裁、初选</h3><p>处理分歧、强制标记与回避，按总分和决胜规则排序；2 月 20 日发出初选/入选通知与母版交付要求。</p></div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-date">2027.02.20 – 02.28</span>
+              <div><h3>交母版、QC、排播与缓冲</h3><p>入选母版 2 月 22 日 23:59 前交付，2 月 25 日前可补交一次；2 月 23–26 日完成技术验收与帧核对，2 月 26 日前做最终 Go/No-Go 核验，2 月 27–28 日缓冲。</p></div>
+            </li>
+            <li class="tl-item tl-publish">
+              <time datetime="2027-03-01">2027.03.01</time>
+              <div><h3>正式节目单 + 公开评分表</h3><p>公布入选与候补排序、评委与回避、分数、证据摘要、仲裁和强制标记处理结果。若不得不缩短、改形式或改期，最迟同日随节目单一并公告。</p></div>
+            </li>
+            <li class="tl-item tl-show">
+              <time datetime="2027-04-01T20:00:00+08:00">2027.04.01</time>
+              <div><h3>20:00 线上放映</h3><p>目标 4:00:00，一场四幕、432,000 帧的独立村晚。以 3 月 1 日公布的正式节目单、放映入口与无障碍信息为准。</p></div>
+            </li>
+          </ol>
+
+          <aside class="note-card" aria-label="三个关键时间">
+            <p class="note-tag">划重点 · 三个时间别记混</p>
+            <h3>截止、开审、<br>开席。</h3>
+            <dl class="note-dates">
+              <div><dt>截止</dt><dd><span>01.09</span><small>23:59:59</small></dd></div>
+              <div><dt>开审</dt><dd><span>01.10</span><small>09:00</small></dd></div>
+              <div><dt>开席</dt><dd><span>04.01</span><small>20:00</small></dd></div>
+            </dl>
+            <p class="note-small">目标是 4:00:00；若排播核验后不得不调整，以 3/1 正式节目单为准。已公告节目单优先；不可抗力按规则公开更正。</p>
+            <a class="text-link text-link--light" href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/CHECKLIST.md" rel="noopener">运营与核对清单 <span aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== RISKS ============================== -->
+    <section class="section risks" id="risks" aria-labelledby="risks-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--light">
+          <div>
+            <p class="sec-kicker"><span class="sec-no">07</span> 丑话说在前头</p>
+            <h2 id="risks-title">可能办砸的地方，<br>也写进节目单。</h2>
+          </div>
+          <p class="sec-lead">把一个社区活动说得像已经办成了，是耍流氓。下面这些风险都是真的；我们把预案先写明白，再请你来。</p>
+        </header>
+
+        <div class="risk-grid">
+          <article class="risk risk--alert">
+            <p class="risk-tag">01 / 四小时，够不够？</p>
+            <h3>不注水，也不假称四小时。</h3>
+            <p>1 月 20 日先按冻结名单做一次保守盘点；如果可用节目少于 12 件，或提交作品总时长不足 180 分钟，就启动缩短版、改形式或改期的预案。2 月 26 日前再核验一次；若仍不够，最迟 3 月 1 日随正式节目单公告。原计划四幕各 3,600 秒、节目不跨幕；原创补位最多 3,600 秒且明确标注，提交作品至少 10,800 秒、12 件。目标仍是 4:00:00；若排播核验后不得不调整，以 3/1 正式节目单为准。</p>
+          </article>
+
+          <article class="risk">
+            <p class="risk-tag">02 / 这不是总台春晚</p>
+            <h3>民间独立场，别认错门。</h3>
+            <p>“2027 开源村晚”由公开社区发起，是独立的线上节目征集与放映；与中央广播电视总台/央视春晚<strong>无合作、无授权、无关联</strong>。不出现央视台标、吉祥物或未授权素材，也不代表 GitHub 或任何视频平台。2027 年除夕是 2 月 5 日，我们这场在 4 月 1 日 20:00。</p>
+          </article>
+
+          <article class="risk">
+            <p class="risk-tag">03 / 合规不是保送</p>
+            <h3>过线只说明能进评审，不保证平台。</h3>
+            <p>缺少权利、视频非公开、仇恨/骚扰/人肉/隐私泄漏、违法内容、垃圾或恶意内容、入选后交不出可用母版、拒绝必要权利核验——都可能强制失格。主办方只做合理范围内的复核；视频平台是否接受、推荐、留存或下架，不由我们决定，也不构成任何创作保证。</p>
+          </article>
+
+          <article class="risk">
+            <p class="risk-tag">04 / 机器只算数，评不了“年味”</p>
+            <h3>人会累，钟会慢，GitHub 也会抽风。</h3>
+            <p>格式检查不访问视频，也不判断创意；自动化只做格式、资格、冻结、名额与时间线算术。定时冻结是“尽力而为”：调度可能延迟，GitHub 也可能停用长期不活跃仓库的定时任务，所以有手动兜底，截止边界始终只看 <code>created_at</code>。静态站或外部视频若打不开，以仓库规则、状态文件与公开更正为准。请多留一点提前量。</p>
+          </article>
+        </div>
+
+        <div class="risk-foot">
+          <p>这不是法律意见；正式大规模运营或商业使用前，应由主办方与参与者咨询有资质的律师。规则、条款与更正记录都公开在仓库里。</p>
+          <div class="risk-links">
+            <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/PLAN.md" rel="noopener">可行性、排期与风险计划 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/GITHUB-LIMITS.md" rel="noopener">GitHub 限制与取舍 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/SOURCES.md" rel="noopener">数据与来源台账 <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/TERMS.md" rel="noopener">TERMS v1.0 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="faq-intro">
+          <p class="sec-kicker"><span class="sec-no">08</span> 常见问题</p>
+          <h2 id="faq-title">你大概会问，<br>我先答。</h2>
+          <p class="sec-lead">还有没答到的？去仓库开个 Issue。问之前先别贴隐私、证件或未公开的证据；紧急安全问题走 GitHub 的私密漏洞报告。</p>
+          <a class="btn btn-ghost" href="https://github.com/kanghelyu/open-gala-2027/issues/new/choose" rel="noopener">去 GitHub 提问 <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary><span>我不会写代码，能交吗？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>能。报名表是一段纯文本，不改程序、不跑脚本、不装环境。你只要会在 GitHub 网页上复制模板、新建文件、填写字段、点“Create pull request”就够了。照着 <a href="#submit">上面的四步</a> 或 <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/submissions/README.md" rel="noopener">图文步骤</a> 做；卡住了就开 Issue 问，别因为“不会代码”把自己的节目挡在门外。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>可以交几个节目？一个账号交多份行吗？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>一个 GitHub 账号只算一份：冻结时只保留你最早的有效 PR，更晚的有效 PR 记为重复，不占额外名额。想改标题、链接或时长，直接在同一个 PR 里改，不要新开一堆。用多个账号刷名额、代人占位或虚假披露，会按规定取消资格。一个账号的一份节目可以包含多个小段，但时长按完整节目 30–900 秒计。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>能用 AI 做节目吗？会不会被“AI 味”扣分？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>可以用，但必须如实填写 <code>ai_assisted</code>：用了就写清工具与用途，包括 AI 生成画面、配音、音乐、脚本等；<code>used: false</code> 时就把 <code>tools</code> 和 <code>details</code> 留空。没有一票否决，也不靠“像不像 AI”来猜；评委按内容、完成度、共鸣、开放与原创、合规五个维度看作品。<strong>AI 不参与评审打分，也没有 AI 评委。</strong>别把受版权或平台限制的 AI 输出当作“无权利负担”的素材。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>“原创 / 新作”到底怎么算？用别人的音乐、字体、表情包怎么办？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>节目须是你原创或拥有完整所需权利的新作/节目，不能搬运、切片或重传他人完整节目。用了他人的片段、音乐、字体、商标、声音、肖像，要逐项取得许可并在 <code>third_party_assets</code> 说明名称、来源和许可；不能只写一句“网络素材，侵删”。AI 辅助也要披露。权利链说不清的，别硬交；规则里“缺少权利”是强制失格项。对“是不是新作”有疑问时，在 <code>content_notes</code> 写清创作与公开发布时间，由人工复核。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>没有入选，你们会用我的片子吗？会剪我的节目吗？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>未入选的作品不会进入最终放映与节目单。按条款，你投稿即授予主办方为评审、归档、汇编、放映、传播等目的所需的非独占许可；公开宣传材料的使用也受条款与你的授权约束。剪辑方面：默认 <code>excerpt_permission: false</code>，此时不得用节选、缩短或替换版本代替完整作品；设为 <code>true</code> 并填写 <code>excerpt_length_seconds</code> 后，只可按该授权长度使用连续节选。没有明确授权，就不会静默裁剪、改速、替换配乐或篡改内容。技术转码、统一规格与响度归一化不等于创作性修改；具体边界以 <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/TERMS.md" rel="noopener">TERMS v1.0</a> 为准。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>节目必须有“年味”、必须和过年有关吗？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>“幽默、共鸣与年味”占 20 分，但年味不是命题作文，更不是堆红灯笼和拜年口播。团圆的暖、生活的真、让人会心一笑的共鸣，都算。你可以拍返乡、拍灶台、拍实验室里的年夜饭，也可以只拍一个足够真诚的原创小节目；不要为了迎合而把作品做成广告或口号。这是 4 月 1 日的独立线上放映，不是总台春晚。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>视频多长才“有优势”？30 秒会不会太短？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>30–900 秒都是有效长度，没有“越长越容易入选”的规则。评审看五个维度；排播时完整作品优先，好的短节目也能靠节奏和内容站住。若满 40 席，算术平均每席 360 秒，但那只是算术；不会为了凑时长硬留长片，也不会为了填满时间把完整作品剪短。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>有未成年人出镜怎么办？我不想公开孩子信息。</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>未成年人参与或出镜须取得监护人同意，并如实填写 <code>minors_appear: true</code>、<code>guardian_consent: true</code>；必要时主办方会通过不公开渠道要求补充说明。不要在公开 PR/Issue 里放未成年人姓名、学校、住址、证件等隐私信息。未满 18 岁使用 GitHub，也须遵守 GitHub 条款并取得监护人知情同意。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>什么时候知道结果？没入选会收到反馈吗？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>2 月 20 日计划发出初选/入选通知与母版交付要求；3 月 1 日公开发布正式节目单、候补/未入选排序和公开评分表（含维度分、证据摘要、仲裁、回避与强制标记处理结果）。未入选者不另发个别反馈，公开评分表与证据摘要就是统一反馈。分数是合格评委的专业判断，不因“对分数不满意”重评；程序错误、冲突未回避、强制标记未处理等可申请复核。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>万一四小时凑不齐呢？会拿烂片或重复片段硬填吗？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>不会。1 月 20 日和 2 月 26 日前各做一次盘点和核验；若不足 180 分钟或少于 12 件可用节目，或母版按时齐备不了，就按预案缩短、改形式或改期，最迟 3 月 1 日随正式节目单公告，不静默注水、不假称 4 小时、不用超限补位填空。完整规则、四幕排播与 Go/No-Go 细节见 <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/BROADCAST.md" rel="noopener">播出方案</a>。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== JOIN ============================== -->
+    <section class="join" id="join" aria-labelledby="join-title">
+      <div class="wrap join-inner">
+        <div class="join-copy">
+          <p class="kicker kicker--light"><span class="kicker-rule" aria-hidden="true"></span> 征稿中 · 等你来凑桌</p>
+          <h2 id="join-title">别让好节目，<br>只留在硬盘里。</h2>
+          <p>一张表，一个 PR，一个公开链接。剩下的，咱们一起把它摆上桌。</p>
+        </div>
+        <div class="join-actions">
+          <a class="btn btn-paper btn-lg" id="join-cta" href="https://github.com/kanghelyu/open-gala-2027/new/main?filename=submissions%2Fmy-login.yml" rel="noopener">去 GitHub 交报名表 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline-light btn-lg" href="https://github.com/kanghelyu/open-gala-2027/blob/main/submissions/_template.yml" rel="noopener">先看报名表模板</a>
+          <p class="join-note" id="join-note">文件名用 <code>submissions/&lt;你的GitHub用户名&gt;.yml</code>，只改这一个文件。截止：2027.01.09 23:59:59（北京时间）。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="#top" aria-label="2027 开源村晚 · 回到顶部">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="44" height="44" rx="11" fill="#b3261b"/>
+                <path d="M24 8c4.2 6.6 8.4 9.3 8.4 15.4A8.4 8.4 0 0 1 24 32a8.4 8.4 0 0 1-8.4-8.6c0-3.1 1.7-5.5 4.3-7.6.1 3 .9 4.4 2.7 5.6-.8-4.6.2-8.9 1.4-13.4Z" fill="#f7edda"/>
+                <path d="M12.5 35.6c4.2-2 7.7-3 11.5-3s7.3 1 11.5 3" fill="none" stroke="#e3b35c" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text"><span class="brand-cn">开源村晚</span><span class="brand-en">OPEN GALA · 2027</span></span>
+          </a>
+          <p class="footer-line">四小时，一百二十个有效 PR，最多四十个节目。<br>不拼流量，认真整活；公开征稿，人类评审。</p>
+          <a class="footer-repo" href="https://github.com/kanghelyu/open-gala-2027" rel="noopener">github.com/kanghelyu/open-gala-2027 <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <nav class="footer-col" aria-label="活动资料">
+          <h2>活动资料</h2>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/RULES.md" rel="noopener">完整规则</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/PLAN.md" rel="noopener">可行性与执行计划</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/REVIEW.md" rel="noopener">评审手册</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/BROADCAST.md" rel="noopener">四小时播出与 QC</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/CHECKLIST.md" rel="noopener">运营清单</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="参与方式">
+          <h2>来参与</h2>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/submissions/README.md" rel="noopener">3 分钟交表步骤</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/submissions/_template.yml" rel="noopener">报名表模板</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/review/queue.json" rel="noopener">公开队列 queue.json</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/review/STATUS.md" rel="noopener">当前状态 STATUS.md</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/issues/new/choose" rel="noopener">提问 / 联系（Issues）</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="条款与许可">
+          <h2>条款与许可</h2>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/TERMS.md" rel="noopener">TERMS.md · v1.0</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/NOTICE.md" rel="noopener">NOTICE.md</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/CONTENT-LICENSE.md" rel="noopener">内容许可说明</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/LICENSE" rel="noopener">代码 MIT License</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/LICENSES/CC-BY-SA-4.0.txt" rel="noopener">CC BY-SA 4.0 法律文本</a>
+          <a href="https://github.com/kanghelyu/open-gala-2027/blob/main/docs/SOURCES.md" rel="noopener">来源台账</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p><strong>独立民间活动声明：</strong>“2027 开源村晚”不是中央广播电视总台/央视春晚，与央视/总台无合作、无授权、无关联；不出现央视台标、吉祥物或未授权素材，也不代表 GitHub 或任何视频平台。报名不收费；不承诺奖金、报酬、流量或平台推荐。本页与规则不构成法律意见。</p>
+        <div class="footer-legal">
+          <p>内容、视频与最终汇编：<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA 4.0</a> · 代码：<a href="https://github.com/kanghelyu/open-gala-2027/blob/main/LICENSE" rel="noopener">MIT</a> · 目标时长 4:00:00；若排播核验后不得不调整，以 3/1 正式节目单为准。</p>
+          <p class="footer-meta">站点版本：2026-12-20 · 以仓库公告、正式节目单与 review/ 下状态文件为准 · <a href="#top">回到顶部 ↑</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

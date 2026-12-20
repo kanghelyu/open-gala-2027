@@ -1,0 +1,124 @@
+name: Scheduled review — freeze intake & audit
+
+# Trusted scheduled workflow. Only the default-branch version of the scripts
+# runs, with the repository-scoped GITHUB_TOKEN. It never runs PR code and never
+# reads secrets from PRs.
+#
+# - Daily at 01:00 UTC = 09:00 Asia/Shanghai.
+# - Before 2027-01-10 09:00 +08: the freeze script is a quiet no-op.
+# - At/after review start: the first successful run writes queue.json,
+#   freeze-manifest.json and STATUS.md and commits them once.
+# - After freeze: the script refuses to overwrite; subsequent runs only verify
+#   local integrity. Delayed or failed schedules never move the created_at cutoff.
+# - GitHub may delay/drop scheduled runs and disables schedules in public repos
+#   after 60 days without repository activity. Mitigation: keep the repo active
+#   and use manual "Run workflow" (workflow_dispatch) + docs/CHECKLIST.md.
+#
+# Repository settings needed once: Actions → General → Workflow permissions:
+# "Read and write permissions" is the simplest; the job-level permissions below
+# still limit the token to contents: write + pull-requests: read.
+# Branch protection: allow this workflow (github-actions[bot]) to push the freeze
+# commit to review/{queue.json,freeze-manifest.json,STATUS.md}, or run the
+# equivalent manually. Never grant bypass to submission PRs.
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: open-gala-scheduled-review
+  cancel-in-progress: false
+
+jobs:
+  freeze:
+    name: Freeze once, then audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout trusted default branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Record the trusted commit actually checked out
+        run: echo "SOURCE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (PyYAML only)
+        run: python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.txt
+
+      - name: Freeze intake (idempotent; no-op before deadline; never overwrites)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/freeze_intake.py --source-sha "$SOURCE_SHA"
+
+      - name: Verify local freeze artifacts (or the not-yet-frozen state)
+        run: python scripts/audit_frozen.py --output-dir .
+
+      - name: Commit and push freeze artifacts once
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Stage only the three freeze artifacts; never stage unrelated files.
+          git add -- review/queue.json review/STATUS.md
+          if [ -f review/freeze-manifest.json ]; then
+            git add -- review/freeze-manifest.json
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No freeze artifact changes (not due yet, or already frozen). Nothing to commit."
+            exit 0
+          fi
+
+          # A freeze must contain the manifest; refuse to commit a half-written state.
+          if [ ! -f review/freeze-manifest.json ]; then
+            echo "::error::Freeze files changed but review/freeze-manifest.json is missing; refusing to commit."
+            exit 1
+          fi
+
+          git commit -m "chore(review): freeze intake at deadline"
+
+          # Rebase onto the latest default branch so a concurrent human commit is
+          # never overwritten. On conflict we abort and fail; the next run will see
+          # either no freeze yet (retry cleanly) or an already-pushed freeze (no-op).
+          if ! git pull --rebase origin "$DEFAULT_BRANCH"; then
+            echo "::error::Could not rebase freeze commit onto origin/$DEFAULT_BRANCH; nothing was pushed. Investigate conflicts and re-run."
+            git rebase --abort || true
+            exit 1
+          fi
+
+          if ! git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"; then
+            echo "::error::Push of freeze artifacts failed; nothing was accepted. Re-run after investigating branch protection/permissions."
+            exit 1
+          fi
+          echo "Freeze artifacts committed and pushed."
+
+      - name: Job summary
+        run: |
+          {
+            echo "## 2027 开源村晚 · 定时冻结 / 审计"
+            echo
+            if [ -f review/freeze-manifest.json ]; then
+              echo "- **已冻结**：队列与清单见 \`review/queue.json\`、\`review/freeze-manifest.json\`、\`review/STATUS.md\`。"
+              echo "- 后续定时运行只做本地完整性校验，**不会**覆盖队列或接收新 PR。"
+            else
+              echo "- **尚未冻结**：未到 2027-01-10 09:00（Asia/Shanghai），或本次运行尚未写入；请查看上方日志与 \`review/STATUS.md\`。"
+            fi
+            echo "- 资格只由 GitHub 服务器 \`created_at\` 决定；调度延迟或失败不会放宽截止，也不会提前接收。"
+            echo "- 人工核对步骤见 [docs/CHECKLIST.md](https://github.com/kanghelyu/open-gala-2027/blob/main/docs/CHECKLIST.md)。"
+          } >> "$GITHUB_STEP_SUMMARY"
