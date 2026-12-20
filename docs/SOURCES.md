@@ -79,7 +79,7 @@
 
 ## 8. 已知未核 / 待核事项
 
-- [x] 静态站已于 2026-12-20 23:37 +08 通过 GitHub Pages 上线；2026-12-21 随 v1.2.0 邀请函版再次部署成功（commit `a5b7911`，run 50656273385）：实际地址 <https://kanghelyu.org/open-gala-2027/> 返回 HTTP 200，实测页面含 v1.2.0 文案且无旧 v1.1.0 链接，页面引用的 CSS/JS/favicon 与 v1.2.0 视频下载地址均返回 HTTP 200；旧地址 `https://kanghelyu.github.io/open-gala-2027/` 自动重定向；`raw.githubusercontent.com` 上的 README 可读取。此前“待部署、404”的观察已被上线验证取代；站点做过基础结构与响应式检查，未做正式无障碍专业审计。
+- [x] 静态站已于 2026-12-20 23:37 +08 通过 GitHub Pages 上线；2026-12-21 随 v1.2.0 邀请函版再次部署成功（commit `a5b7911`，run 50656273385；后续 FAQ 澄清 commit `87cf771`，run 50656778488）：实际地址 <https://kanghelyu.org/open-gala-2027/> 返回 HTTP 200，实测页面含 v1.2.0 文案及更新后的「必须用 AI 吗？真人拍的行不行？」FAQ，且无旧 v1.1.0 链接，页面引用的 CSS/JS/favicon 与 v1.2.0 视频下载地址均返回 HTTP 200；旧地址 `https://kanghelyu.github.io/open-gala-2027/` 自动重定向；`raw.githubusercontent.com` 上的 README 可读取。此前“待部署、404”的观察已被上线验证取代；站点做过基础结构与响应式检查，未做正式无障碍专业审计。
 - [ ] GitHub Actions 在 fork PR 上使用只读 token 读取 PR 内容与 `raw.githubusercontent.com` 的实际行为、边界与速率限制，需在首次真实外部 PR 后复核（见 [GITHUB-LIMITS.md](GITHUB-LIMITS.md)）。
 - [ ] 实际报名视频的托管平台可播性、地区限制、格式与下载权限，需人工抽样复核；静态校验不代表视频可播。
 - [ ] 2027 年最终入选数量、总时长与观众反馈均为未知；计划中的转化率是算术假设，不是预测。
