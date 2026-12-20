@@ -67,7 +67,7 @@ minors_appear: false
 # 必填。minors_appear 为 true 时必须为 true（已取得监护人同意）；为 false 时填 false。
 guardian_consent: false
 
-# 必填。AI 辅助披露；used 为 true 时 tools 与 details 都必须非空；used 为 false 时两者都留空字符串。
+# 必填。AI 使用/辅助披露（欢迎以 AI 为主创作）；used 为 true 时 tools 与 details 都必须非空；used 为 false 时两者都留空字符串。
 ai_assisted:
   used: false
   tools: ""

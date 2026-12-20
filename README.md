@@ -1,6 +1,6 @@
-# 2027 开源村晚
+# 2027 开源 AI 春晚 · 开源村晚
 
-> **四小时，一百二十个有效 PR，最多四十个节目。**
+> **缺的不只是 AI，还有你。** 四小时，最多四十个节目，就差你这一道菜。
 
 **当前状态：🟥 征稿中** ｜ 征稿开放：2026-12-20 ｜ 截止：**2027-01-09 23:59:59（Asia/Shanghai，含此秒）** ｜ 审核开始：2027-01-10 00:00 ｜ 队列状态：[review/STATUS.md](review/STATUS.md)
 
@@ -15,20 +15,20 @@
   &nbsp;·&nbsp;
   <a href="submissions/_template.yml">看报名表模板</a>
   &nbsp;·&nbsp;
-  <a href="https://kanghelyu.org/open-gala-2027/">说明页（含 3 分钟说明片）</a>
+  <a href="https://kanghelyu.org/open-gala-2027/">说明页（含 80 秒邀请函）</a>
 </p>
 
 > 说明页 [kanghelyu.org/open-gala-2027](https://kanghelyu.org/open-gala-2027/) 由 GitHub Pages 从本仓库 `site/` 部署。账号启用了自定义域名，旧地址 `kanghelyu.github.io/open-gala-2027/` 会自动跳转到此；站点和说明片均不需要登录，第三方视频托管若不可用，以本仓库文件为准。
 
-## 先看说明片：四小时怎么凑？先把账摊开。
+## 先看邀请函：缺的不只是 AI，还有你。
 
-[![观看 3 分钟说明片：四小时怎么凑？先把账摊开。](site/assets/film-poster.jpg)](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.1.0/open-gala-2027-call.mp4)
+[![观看 80 秒邀请函：缺的不只是 AI，还有你。](site/assets/film-poster.jpg)](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.2.0/open-gala-2027-call.mp4)
 
-**3 分钟，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 14 MB，13.6 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.1.0/open-gala-2027-call.mp4) · [Release v1.1.0 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.1.0) · [在说明页直接看](https://kanghelyu.org/open-gala-2027/#film)
+**80.7 秒，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 8.7 MB，8.3 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.2.0/open-gala-2027-call.mp4) · [Release v1.2.0 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.2.0) · [在说明页直接看](https://kanghelyu.org/open-gala-2027/#film)
 
-> **v1.1.0（2026-12-21）**：审核自 **2027-01-10 00:00（北京时间）** 开始，片中口播/字幕与页面已同步；并修复三处画面卡片未显示的合成问题，已重渲染、重混音并重跑质检。旧版 v1.0.0 已撤回。
+> **v1.2.0（2026-12-21）**：把 3 分钟账本改成 80.7 秒邀请函，19 句、7 场，曼波正常语速重配。不讲大道理，也不发号施令——AI 整活、真人实拍、混合制作都欢迎；你的想法，AI 也能打下手。旧版 v1.1.0 已撤回。
 
-它不卖焦虑，也不画大饼：把 **120 个有效 PR、最多 40 个节目、30–900 秒、14,400 秒 = 432,000 帧** 的账摊开，讲清楚为什么办、怎么交、截止后怎么冻结、谁来看、分数怎么算，以及凑不够四小时怎么办。片中关于总台春晚的观众讨论都只作为公开意见引用；本活动是独立线上村晚，与总台没有合作或授权关系。
+所以今年别光在评论区安排了。会写歌、会配音、会做动画，欢迎；自己拍的、演的、剪的，也欢迎。30 秒不嫌短，15 分钟不嫌长；把节目放上公开链接，来 GitHub 提个 PR。最多 **120 个有效 PR** 进入评审，最终 **40 个节目**一块儿凑一场 **4 小时（14,400 秒 = 432,000 帧）云春晚**。截止和评分这些硬规则片中只说人话版，完整条款在下面。本活动是独立线上村晚，与总台没有合作或授权关系。
 
 制作选用本机已有的 Video Studio 渲染引擎与开源 **MamboTTS v2.0.0（GPT-SoVITS）默认曼波音色**，编码用 FFmpeg、排版用 Pillow；画面为原创设计，未使用任何央视素材。完整可行性、技术比较、限制与发布验证见 [docs/LAUNCH.md](docs/LAUNCH.md)。
 
@@ -36,7 +36,7 @@
 
 不是“专业人做给专业人看”的晚会。是一口大家一起支起来的灶：
 
-- **投稿门槛低**：不论你是做短片、动画、音乐、脱口秀、手工、非遗、家乡年味，还是只有一段“整活”和一台手机——只要是你自己的原创/新作，30–900 秒，都可以来。
+- **AI 来整活，真人也欢迎**：不论你是用 AI 写歌、配音、做动画、做数字人，还是自己拍、自己演、自己剪，或者人和 AI 一起整活——只要是你自己的原创/新作，30–900 秒，都可以来。你出点子，AI 打下手；用了 AI 如实写，不因为用了 AI 本身加减分。
 - **评审像人，不像榜**：3 名人类评委匿名、独立打分；分差太大或权利问题未解决，就请第 4 位仲裁；**没有公开投票，没有播放量加权，没有 AI 创意评分**。
 - **账算在明处**：120 个有效 PR、最多 40 个节目、目标 4 小时 / 14,400 秒 / 432,000 帧；冻结快照、候选名单、评分表、逐段帧数都会留下可查的记录。
 - **视频仍归你**：你保留著作权，只授权我们评审、归档、汇编、放映和推广；你的视频不用搬进 GitHub。
@@ -47,7 +47,7 @@
 
 | 想了解 | 去哪 |
 | --- | --- |
-| 3 分钟说明片、开源制作方案与上线记录 | [docs/LAUNCH.md](docs/LAUNCH.md) · [Release v1.1.0](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.1.0) |
+| 80 秒邀请函（19 句文字稿）、开源制作方案与上线记录 | [docs/LAUNCH.md](docs/LAUNCH.md) · [Release v1.2.0](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.2.0) |
 | 完整规则、资格、撤回、更正 | [docs/RULES.md](docs/RULES.md) |
 | 法律条款（v1.0，2026-12-20 生效） | [TERMS.md](TERMS.md) |
 | 权利范围、许可说明 | [NOTICE.md](NOTICE.md) · [CONTENT-LICENSE.md](CONTENT-LICENSE.md) |
