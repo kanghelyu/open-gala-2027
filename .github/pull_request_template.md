@@ -1,7 +1,8 @@
 <!--
-  2027 开源村晚 · 投稿 PR 模板
+  2027 开源 AI 春晚（开源村晚）· 投稿 PR 模板
   只改一个文件：submissions/<你的GitHub用户名>.yml
   不需要、也不要在 PR 里上传视频。
+  AI 当主创、AI 打下手、真人实拍/表演、混合制作都欢迎；用了 AI 如实披露即可。
 -->
 ## 我交的是哪件作品？
 
@@ -19,7 +20,7 @@
 - [ ] 我已将模板里的示例标题、示例链接、`your-github-login` 全部替换为真实信息。
 - [ ] `declared_duration_seconds` 是 30–900 的整数秒；视频链接是无需登录可公开观看的 `https://` 链接（不是网盘临时链接、不是 http、不是 localhost）。
 - [ ] 我拥有或已取得作品全部所需权利（视频、画面、音乐、字体、商标、声音/肖像等）；没有未授权第三方素材；如有，已在 `third_party_assets` 完整披露。
-- [ ] 如使用 AI 生成/辅助（脚本、配音、画面、音乐等），已在 `ai_assisted` 如实披露；没有把 AI 当作“免授权素材”的借口。
+- [ ] 这是 AI 春晚，但用不用 AI 都欢迎：如使用 AI 生成/辅助（脚本、配音、画面、音乐等），已在 `ai_assisted` 如实披露；没有把 AI 当作“免授权素材”的借口；用 AI 不必藏着，真人实拍或混合制作也不扣分。
 - [ ] 如出现未成年人，已取得监护人同意并如实填写 `minors_appear` / `guardian_consent`；作品不含他人隐私或未同意的个人信息。
 - [ ] 我理解**默认不允许任何节选/裁剪**；只有 `excerpt_permission: true` 且填写了 `excerpt_length_seconds`（30 秒至声明时长）才可按该精确长度使用节选；如不授权请保持 `excerpt_permission: false`、`excerpt_length_seconds: null`。
 - [ ] 我理解截止时间为 **2027-01-09 23:59:59（Asia/Shanghai）**，以 GitHub 服务器记录的 PR `created_at` 为准；逾期一秒也不受理。
