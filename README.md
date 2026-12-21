@@ -24,7 +24,7 @@
 
 [![观看 81 秒邀请函：缺的不只是 AI，还有你。](site/assets/film-poster.jpg)](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.2/open-gala-2027-call.mp4)
 
-**81.0 秒，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 8.6 MB，8.17 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.2/open-gala-2027-call.mp4) · [Release v1.3.2 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.3.2) · [在说明页直接看](https://kanghelyu.org/open-gala-2027/#film)
+**81.0 秒，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 8.6 MB，8.17 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.2/open-gala-2027-call.mp4) · [下载 4:3 封面（1600×1200，419 KB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.2/open-gala-2027-cover-4x3.jpg) · [Release v1.3.2 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.3.2) · [在说明页直接看](https://kanghelyu.org/open-gala-2027/#film)
 
 > **v1.3.2（2026-12-21）**：只重新混音，让配乐在说话时也听得见——旧混音复算时，语音窗口里的伴奏实际比人声低 20.71 dB；新混音把伴奏提高 9.22 dB，实测低 11.49 dB，句间低 9.01 dB。片长仍是 81.000 秒，19 句曼波配音、7 场画面、字幕、海报和规则都不变。配乐仍是项目发起人提供的《Spring Festival Gallop》（原 MP3 的 ID3 注释带 `made with Suno`；不是本项目原创，不按 MITNC 或 CC0 授权），取原曲 29.227–110.227 秒裁成 81.000 秒，不改调、不改速。v1.3.1 已撤回；v1.3.0 的片名统一为「2027 AI 村晚」、去二维码、许可统一 MITNC-1.0 等改动全部保留。
 

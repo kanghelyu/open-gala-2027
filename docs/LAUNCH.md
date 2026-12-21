@@ -9,6 +9,7 @@
 | 公开仓库（交 PR 的地方） | <https://github.com/kanghelyu/open-gala-2027>（public；Issues 开启） |
 | 说明页（GitHub Pages，自定义域名） | <https://kanghelyu.org/open-gala-2027/>（`kanghelyu.github.io/open-gala-2027/` 自动跳转） |
 | 81.0 秒邀请函（Release 直链） | <https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.2/open-gala-2027-call.mp4> |
+| 4:3 封面（1600×1200，v1.3.2 补传资产） | <https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.2/open-gala-2027-cover-4x3.jpg> |
 | Release v1.3.2（当前公开版） | <https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.3.2> |
 | 征稿对象 | 用 AI 写歌、配音、动画、数字人，真人实拍/表演、混合制作，都欢迎；30–900 秒原创节目 |
 | 征稿窗口 | 2026-12-20 至 **2027-01-09 23:59:59 +08**（含此秒） |
@@ -54,7 +55,8 @@
 | 画面 | 7 场原创动态版面：钩子 / 欢迎（AI 整活 + 真人也欢迎）/ 题材不限 / 交表与活人评委 / 硬数字与截止 / 诚实披露 / 邀请函与纯文字仓库卡（无二维码）。暖纸色、红纸、青绿、墨紫、手绘图标；无外部视频素材、无央视台标/吉祥物/素材 |
 | 声音 | 曼波按句混入；配乐为项目发起人提供的《Spring Festival Gallop》：原 MP3 111.44 秒、48 kHz 立体声，ID3 注释带 `made with Suno`，文件 SHA-256 `a26c31576416df0ff49bf951435b4ead5fffdb8c8f4edd3ff0b4ed7e7aec5ffe`。取原曲 **29.227–110.227 秒**成 81.000 秒，不改调、不改速，淡入 0.18 秒、淡出 2.5 秒。v1.3.2 用项目本地 `scripts/mix_gallop_audible.py` 重新混音：语音窗口目标比人声低 6.8 dB，避让包络 `DUCK=0.64 / MID=0.90 / NORMAL=0.95 / HIGH=1.0`，`DUCK_PRE=0.40s / RELEASE=0.65s / FADE_END=3.0s`。同一组 stem 实测：旧参数复算说话时人声 −18.49 dBFS、伴奏 −39.20 dBFS（低 **20.71 dB**）；新混音人声 −18.49 dBFS、伴奏 −29.98 dBFS（低 **11.49 dB**，伴奏提高 9.22 dB）；句间伴奏 −27.50 dBFS（低 **9.01 dB**；旧 15.03 dB）。成片综合响度 −17.7 LUFS、LRA 2.3 LU、真峰值 −4.0 dBTP |
 | 海报 | `open-gala-2027-poster.jpg`，1920×1080，**271,886 字节**，SHA-256 `5ed24fafba61b756f035ecc4a5b7451c40ce72d2897630c09bcb7937952cf9ac`；纯文字仓库地址，无二维码 |
-| 校验清单 | `SHA256SUMS.txt`（182 字节，两个资产各一行；文件自身 SHA-256 `f4db7746f62109d4942c430a757d4d75e3b1637d1daf5044ceaca1dea856fc9a`） |
+| 4:3 封面 | `open-gala-2027-cover-4x3.jpg`，**1600×1200**，**419,039 字节**，SHA-256 `36cc7c43034a073db161adcc21e83b868a775e1f69416c17f8bec0b0f094e995`；用 `scripts/make_cover_4x3.py` 按 4:3 重新排版（不是裁切或拉伸），暖纸放射底、无字幕、无二维码；品牌名「AI 村晚」作为顶部大徽章的主视觉，与标题、仓库地址和入口说明同屏；本地 PNG 母版未分发（460,475 字节，SHA-256 `14718697f9affdb0406fd635c4d807b90f07561dbd08a9039cb542e3e618f189`） |
+| 校验清单 | `SHA256SUMS.txt`（**277 字节**，三个资产各一行；文件自身 SHA-256 `1ef0d0c84ad5e63285bfc3a54f2ba6cd6965dc312252fc02e1fe237d994ea37a`） |
 
 完整口播以成片字幕和下列文稿为准；这是公开透明的制作记录，不是额外投稿材料。
 
@@ -121,7 +123,7 @@
 
 - **本地测试**：`python -m unittest discover -s tests -q` 62 项全部通过（含 PR 文件名 Markdown/HTML 注入回归测试）；`compileall`、`node --check site/assets/app.js`、`git diff --check` 通过；`python scripts/audit_frozen.py --output-dir .` 输出“尚未冻结，本次定时运行不做任何修改”。**尚无外部真实 PR，`validate-pr` 的首次 live 运行仍待真实投稿验证。**
 - **仓库**：`kanghelyu/open-gala-2027` 为公开仓库，默认分支 `main`，已启用 Issues（Wiki、Discussions 关闭），`allow_auto_merge=false`。仓库默认 workflow 权限为 read-only；为让 `scheduled-review` 将来能推送冻结产物，已设为 write、禁止其批准 PR 审查，三个 workflow 内仍各自声明最小权限。**`main` 尚未配置 branch protection，是待办。** v1.3.0 的发布提交 `61aad30fd7b4f7ec299c09636186b4a834ee36e6`、v1.3.1 的 `b598213d19ec3a15d11645f817a42ddbaaeb2135` 留在历史（对应 Release 已撤回）；v1.3.2 的站点与链接更新提交 `ab013746793fb251636c95d788857e8f9e496703` 已推送 `origin/main`，`tag v1.3.2` 指向该提交；README 之外的本页等配套文档随后提交到 `main`。仓库描述与 topics 保持 AI 春晚、`ai-video`、`ai-creation`，homepage 指向线上说明页。
-- **Release v1.3.2**：`v1.3.2` 含 `open-gala-2027-call.mp4`（8,569,064 字节，SHA-256 `9781464b32455dee603d0e9b9279d65353fb2367c2b29d5a88012009a8219e39`）、`open-gala-2027-poster.jpg`（271,886 字节，SHA-256 `5ed24fafba61b756f035ecc4a5b7451c40ce72d2897630c09bcb7937952cf9ac`）与 `SHA256SUMS.txt`（182 字节；文件自身 SHA-256 `f4db7746f62109d4942c430a757d4d75e3b1637d1daf5044ceaca1dea856fc9a`）。2026-12-21 从公开 Release URL 重新下载三件资产：mp4、poster 的字节数与 SHA-256 均与本地一致，`SHA256SUMS.txt` 两行也完全一致。旧版 v1.3.1 的 Release 与标签已删除，v1.3.1 页面和下载 URL 实测返回 404；现在只有 v1.3.2 一个 Latest Release。
+- **Release v1.3.2**：`v1.3.2` 含 `open-gala-2027-call.mp4`（8,569,064 字节，SHA-256 `9781464b32455dee603d0e9b9279d65353fb2367c2b29d5a88012009a8219e39`）、`open-gala-2027-poster.jpg`（271,886 字节，SHA-256 `5ed24fafba61b756f035ecc4a5b7451c40ce72d2897630c09bcb7937952cf9ac`）、4:3 封面 `open-gala-2027-cover-4x3.jpg`（419,039 字节，SHA-256 `36cc7c43034a073db161adcc21e83b868a775e1f69416c17f8bec0b0f094e995`）与 `SHA256SUMS.txt`（277 字节；文件自身 SHA-256 `1ef0d0c84ad5e63285bfc3a54f2ba6cd6965dc312252fc02e1fe237d994ea37a`）。2026-12-21 从公开 Release URL 重新下载四件资产：mp4、poster、4:3 封面的字节数与 SHA-256 均与本地一致，`SHA256SUMS.txt` 三行也完全一致。旧版 v1.3.1 的 Release 与标签已删除，v1.3.1 页面和下载 URL 实测返回 404；现在只有 v1.3.2 一个 Latest Release。
 - **00:00 开审口径与调度**：仓库 `scheduled-review.yml` 的 cron 为 `0 16 * * *` UTC（= Asia/Shanghai 每日 00:00）；截止线 2027-01-09 23:59:59 +08 后进入审核。DSH 会话定时提示为 2027-01-10 00:05 +08，只作辅助值守，不是自动审核依赖。
 - **Pages 新版本部署**：提交 `ab01374` 的 Pages workflow run `50746417844` 完成且成功。线上首页 <https://kanghelyu.org/open-gala-2027/> 返回 HTTP 200，实测包含「2027 AI 村晚」「81.0 秒」「MITNC-1.0」「v1.3.2」「11.49 dB」「约 8.6 MB」「Spring Festival Gallop」「2027-01-10 00:00」及 FAQ「这是 AI 春晚，必须用 AI 吗？真人拍的行不行？」；不再含 `v1.3.1` 下载链接或《马上开席》文案；页面引用的 `assets/app.js`、`assets/style.css`、`assets/favicon.svg`、`assets/film-poster.jpg` 与 v1.3.2 Release 标签页均返回 HTTP 200。`https://kanghelyu.github.io/open-gala-2027/` 仍为账号自定义域名的别名。
 - **Actions 截止前预检**：在 `ab01374` 上手动触发 `scheduled-review.yml`，run `50746607909`（workflow_dispatch）完成且成功；唯一 job「Freeze once, then audit」及全部步骤（可信默认分支 checkout、冻结幂等 no-op、审核前验证等）均成功。运行前后远端 `main` 均为 `ab01374`，没有产生冻结提交。
@@ -140,3 +142,5 @@
 | v1.3.0 | 已撤回：片名统一为「2027 AI 村晚」，81.0 秒、19 句、7 场，重新合成曼波配音并重剪；配乐为原创片尾曲《马上开席》（CC0-1.0）；片尾与海报去掉二维码，改为纯文字仓库地址；许可统一为 MITNC-1.0。 |
 | v1.3.1 | 已撤回：首次换用项目发起人提供的《Spring Festival Gallop》（原文件 ID3 注释带 `made with Suno`；非本项目原创，不按 CC0/MITNC 授权），取原曲 29.227–110.227 秒成 81.000 秒；但旧避让人声包络把语音窗口的伴奏压到比人声低 20.71 dB，实际听着几乎没音乐。 |
 | **v1.3.2** | **当前版**：只重新混音——同一组 stem、同一首配乐，语音窗口伴奏由 20.71 dB 提高到 **11.49 dB** 下方（+9.22 dB），句间由 15.03 dB 改为 **9.01 dB**；成片 −17.7 LUFS、LRA 2.3 LU、真峰值 −4.0 dBTP。19 句曼波配音、7 场画面、字幕、时间线、无二维码海报与规则不变。 |
+
+> 2026-12-21 补传：给 v1.3.2 增加一张 **1600×1200（4:3）无二维码封面**；按用户要求把「AI 村晚」做成封面顶部的大字主视觉。成片与 16:9 海报字节未变，`SHA256SUMS.txt` 从两行更新为三行。
