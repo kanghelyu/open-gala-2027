@@ -19,7 +19,7 @@
 | S3 | 技术内容关注度 | “关联人工智能、人形机器人等新质生产力内容的关注占比20.99%，同比提升5.4倍。” | 同 S1。 |
 | S4 | 官方报道中的观众称赞（网友发言，非抽样调查） | “《武BOT》里机器人玩功夫，这是中国科技与中国功夫的最强合体！” | 同 S1。原文明确写的是“海内外网友称赞”，属于媒体选取的网友声音。 |
 
-**使用边界**：这些数字说明“春晚仍是超大流量场、技术与机器人是讨论焦点”，不能单独证明“大家看腻了/看饿了”或“开源村晚一定有人看”。本项目只把“对同类舞台的注意力与审美讨论”当作需求线索，把“把镜头交回普通人、让节目更短更真”当作待验证假设，而不是已证事实。
+**使用边界**：这些数字说明“春晚仍是超大流量场、技术与机器人是讨论焦点”，不能单独证明“大家看腻了/看饿了”或“AI 村晚一定有人看”。本项目只把“对同类舞台的注意力与审美讨论”当作需求线索，把“把镜头交回普通人、让节目更短更真”当作待验证假设，而不是已证事实。
 
 ## 3. 关于“赞美机器人、吐槽广告/说教”的公开评论观察
 
@@ -41,14 +41,14 @@
 | --- | --- | --- |
 | S9 | 2027 年除夕为 **2027-02-05（星期五）**；春节假期 2 月 5 日至 13 日 | 国务院办公厅：《国务院办公厅关于2027年部分节假日安排的通知》（国办发明电〔2026〕10号），2026-11-05，中国政府网，<https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm>。**已核检索摘要**。 |
 
-> 注意区分：**2027-02-05 是总台春晚的除夕**；本活动是独立发起、在 **2027-04-01 20:00（Asia/Shanghai）** 线上放映的“开源村晚”，与央视/总台没有合作或授权关系。文档里不要把两者混成一场。
+> 注意区分：**2027-02-05 是总台春晚的除夕**；本活动是独立发起、在 **2027-02-05 20:00（Asia/Shanghai）** 线上放映的“AI 村晚”，与央视/总台没有合作或授权关系。文档里不要把两者混成一场。
 
 ## 5. 活动机制与文件
 
 本仓库的规则以以下文件为准，本台账不替代它们：
 
 - 完整规则：[docs/RULES.md](RULES.md) · 评审手册：[docs/REVIEW.md](REVIEW.md) · 播出 QC：[docs/BROADCAST.md](BROADCAST.md)
-- 条款：[TERMS.md](../TERMS.md)（v1.0，2026-12-20 生效） · 权利范围：[NOTICE.md](../NOTICE.md) · [CONTENT-LICENSE.md](../CONTENT-LICENSE.md)
+- 条款：[TERMS.md](../TERMS.md)（v1.1，2026-12-21 生效） · 权利范围：[NOTICE.md](../NOTICE.md) · [CONTENT-LICENSE.md](../CONTENT-LICENSE.md)
 - 可行性计划：[docs/PLAN.md](PLAN.md) · GitHub 限制与设计取舍：[docs/GITHUB-LIMITS.md](GITHUB-LIMITS.md)
 
 ## 6. GitHub 官方文档
@@ -72,28 +72,28 @@
 
 | 文件 | 来源 | 核验 |
 | --- | --- | --- |
-| [LICENSE](../LICENSE) | MIT 标准文本 | 仓库代码许可；版权行：`Copyright (c) 2026 2027 开源村晚 contributors` |
-| [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt) | Creative Commons 官方纯文本法律条款：<https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt> | 2026-12-20 从官方下载，20,138 字节；未改写、未翻译、未拼接。对应说明页：<https://creativecommons.org/licenses/by-sa/4.0/>。 |
+| [LICENSE](../LICENSE) | MITNC-1.0 标准文本 | 仓库代码许可；版权行：`Copyright (c) 2026 2027 AI 村晚 contributors` |
+| [LICENSE](../LICENSE) | Creative Commons 官方纯文本法律条款：<https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt> | 2026-12-20 从官方下载，20,138 字节；未改写、未翻译、未拼接。对应说明页：<https://creativecommons.org/licenses/by-sa/4.0/>。 |
 
 **不是法律意见**：本项目不是律所，文件只记录公开规则与许可范围。正式大规模征集、商业合作或涉及未成年人/第三方素材前，请有资质的律师审阅；本仓库不保证任何平台（包括 GitHub、视频托管平台、放映平台）一定接受或持续可访问。
 
 ## 8. 已知未核 / 待核事项
 
-- [x] 静态站已于 2026-12-20 23:37 +08 通过 GitHub Pages 上线；2026-12-21 随 v1.2.0 邀请函版再次部署成功（commit `a5b7911`，run 50656273385；后续 FAQ 澄清 commit `87cf771`，run 50656778488）：实际地址 <https://kanghelyu.org/open-gala-2027/> 返回 HTTP 200，实测页面含 v1.2.0 文案及更新后的「必须用 AI 吗？真人拍的行不行？」FAQ，且无旧 v1.1.0 链接，页面引用的 CSS/JS/favicon 与 v1.2.0 视频下载地址均返回 HTTP 200；旧地址 `https://kanghelyu.github.io/open-gala-2027/` 自动重定向；`raw.githubusercontent.com` 上的 README 可读取。此前“待部署、404”的观察已被上线验证取代；站点做过基础结构与响应式检查，未做正式无障碍专业审计。
+- [x] 静态站已于 2026-12-20 23:37 +08 通过 GitHub Pages 上线；2026-12-21 随 v1.3.0 邀请函版再次部署成功（提交、Pages run 与实测结果见 [LAUNCH.md](LAUNCH.md) §5.1）。实际地址 <https://kanghelyu.org/open-gala-2027/> 返回 HTTP 200，页面含 v1.3.0、81.0 秒、MITNC-1.0、无二维码的成片与海报，以及「这是 AI 春晚，必须用 AI 吗？真人拍的行不行？」FAQ；旧地址 `https://kanghelyu.github.io/open-gala-2027/` 自动重定向；`raw.githubusercontent.com` 上的 README 可读取。站点做过基础结构与响应式检查，未做正式无障碍专业审计。
 - [ ] GitHub Actions 在 fork PR 上使用只读 token 读取 PR 内容与 `raw.githubusercontent.com` 的实际行为、边界与速率限制，需在首次真实外部 PR 后复核（见 [GITHUB-LIMITS.md](GITHUB-LIMITS.md)）。
 - [ ] 实际报名视频的托管平台可播性、地区限制、格式与下载权限，需人工抽样复核；静态校验不代表视频可播。
 - [ ] 2027 年最终入选数量、总时长与观众反馈均为未知；计划中的转化率是算术假设，不是预测。
 - [ ] 任何后续新增的传播数据或引用，都应在本台账补一行（来源、日期、核验方式），再写进对外文案。
 
-## 9. 邀请函 v1.2.0 的数字、画面、声音与授权边界
+## 9. 邀请函 v1.3.0 的数字、画面、声音与授权边界
 
-- **片中说法与外部事实**：v1.2.0 正片不引用具体观众评论或外部统计。「评论区人均总导演」只是对春晚播出后大家边看边吐槽、玩梗的幽默概括，不是民调、不是对某届春晚的评测结论。立项调研中的传播数字与观众意见（S1/S2、S5–S7、S10）仍保留在本台账供背景核对，但不作为成片论据；本项目也不保证比总台春晚更好看。
-- **规则数字**：120 个有效 PR、最多 40 个节目、30–900 秒、4 小时 = 14,400 秒 = 432,000 帧、2027-01-09 23:59:59 截止与 2027-01-10 00:00 开审，以及暂定的 2027-04-01 20:00 放映，权威文本分别在 [RULES.md](RULES.md)、[REVIEW.md](REVIEW.md)、[BROADCAST.md](BROADCAST.md)，不是外部数据。
-- **画面**：7 场全部为原创动态排版（Pillow 逐帧绘制，本机 Video Studio 时间线拼成 MP4），包含暖纸、红纸、青绿、墨紫、手绘小图标、数字滚动、邀请卡片和结尾二维码；没有使用任何央视/总台画面、台标、吉祥物、影视片段、照片或第三方图标库。二维码仅编码本仓库公开地址 <https://github.com/kanghelyu/open-gala-2027>。
+- **片中说法与外部事实**：v1.3.0 正片不引用具体观众评论或外部统计。立项时对春晚评价与传播数字的调研（S1/S2、S5–S7、S10 等）只作背景，仍保留在本台账供核对，不作为成片论据；本项目是独立社区活动，与总台春晚无合作、无授权、无关联，也不承诺比总台春晚更好看。
+- **规则数字**：120 个有效 PR、最多 40 个节目、30–900 秒、4 小时 = 14,400 秒 = 432,000 帧、2027-01-09 23:59:59 截止与 2027-01-10 00:00 开审，以及暂定的 2027-02-05 20:00 放映，权威文本分别在 [RULES.md](RULES.md)、[REVIEW.md](REVIEW.md)、[BROADCAST.md](BROADCAST.md)，不是外部数据。
+- **画面**：7 场全部为原创动态排版（Pillow 逐帧绘制，本机 Video Studio 时间线拼成 MP4），包含暖纸、红纸、青绿、墨紫、手绘小图标、数字滚动和邀请卡片；没有使用任何央视/总台画面、台标、吉祥物、影视片段、照片或第三方图标库。**片尾与海报不使用二维码**，统一改为纯文字仓库名 `kanghelyu/open-gala-2027` 与链接 <https://github.com/kanghelyu/open-gala-2027>。
 - **普通话配音**：MamboTTS v2.0.0（<https://github.com/Tsukimisaka/MamboTTS>；代码 MIT）默认「曼波」音色，本机离线合成，正常语速 `speed=1.0`，19 句。底层 GPT-SoVITS 为 MIT；未找到角色权重/参考音频的独立商用许可文件，详见 [LAUNCH.md](LAUNCH.md) §4，本片不宣称「已获商用授权」或「无版权限制」。
-- **背景音乐**：本机 Video Studio 自带曲目《午后》（84.3 秒、96 bpm），仅低音量混入成片；源音频不随邀请函单独分发，素材条款以本机工具链原始授权为准，商用/再分发前应复核；详见 [LAUNCH.md](LAUNCH.md) §4。
+- **背景音乐**：片尾曲《马上开席》为项目原创器乐（110 bpm、D 宫五声、37 小节、81.0 秒、48 kHz 立体声），由 `scripts/make_festive_bgm.py` 生成，以 CC0-1.0 内容随项目提供；不采样、不翻唱、不使用第三方曲库。它只低音量垫在曼波旁白下，详见 [LAUNCH.md](LAUNCH.md) §4。
 - **工具与许可**：开源视频方案比较和最终选型见 [LAUNCH.md](LAUNCH.md) §4。HyperFrames（Apache-2.0，0.10.x 早期）、Remotion（source-available 自定义许可，非宽松开源）、Motion Canvas（MIT）均在选型中比较过，最终没有装入新框架；FFmpeg、Pillow、Video Studio 只在本机用于制作，本仓库不再分发其二进制、源码或工程文件；成片与海报在 Release / `site/assets/` 公开，音色、曲目与工具的授权边界见 LAUNCH §4。
 
 ---
 
-*Last verified: 2026-12-20. Corrections welcome via GitHub Issue using the “规则疑问 / 更正” template.*
+*Last verified: 2026-12-21. Corrections welcome via GitHub Issue using the “规则疑问 / 更正” template.*

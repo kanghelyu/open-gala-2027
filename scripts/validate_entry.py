@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate one 2027 开源村晚 submission form.
+"""Validate one 2027 AI 村晚 submission form.
 
 Trusted code: this module treats every YAML value as untrusted data. It never
 executes, imports, evaluates or resolves URLs found in a submission.
@@ -28,8 +28,8 @@ except ModuleNotFoundError:  # pragma: no cover - runners install PyYAML
 
 VERSION = "1.0.0"
 SCHEMA_VERSION = 1
-TERMS_VERSION = "1.0"
-LICENSE_ID = "CC-BY-SA-4.0"
+TERMS_VERSION = "1.1"
+LICENSE_ID = "MITNC-1.0"
 MAX_FILE_BYTES = 64 * 1024  # 64 KiB
 MIN_DURATION = 30
 MAX_DURATION = 900
@@ -303,7 +303,7 @@ def validate_entry(
         errors.append(_err("unsupported_version", "version", "version 必须是整数 1。"))
     if "terms_version" in data and data["terms_version"] != TERMS_VERSION:
         errors.append(
-            _err("unsupported_terms_version", "terms_version", 'terms_version 必须是字符串 "1.0"（TERMS.md v1.0）。')
+            _err("unsupported_terms_version", "terms_version", 'terms_version 必须是字符串 "1.1"（TERMS.md v1.1）。')
         )
 
     title = None
@@ -741,7 +741,7 @@ def validate_file(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="校验 2027 开源村晚报名表 YAML（仅本地静态校验）。")
+    parser = argparse.ArgumentParser(description="校验 2027 AI 村晚报名表 YAML（仅本地静态校验）。")
     parser.add_argument("yaml_file", help="报名表 YAML 文件路径，例如 submissions/your-login.yml")
     parser.add_argument("--path", dest="submission_path", default=None, help="覆盖文件在 PR 中的预期路径，例如 submissions/your-login.yml")
     parser.add_argument("--pr-author", default=None, help="PR 作者的 GitHub login（用于一致性校验）")

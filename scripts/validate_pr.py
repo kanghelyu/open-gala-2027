@@ -178,7 +178,7 @@ def render_summary(result: dict[str, Any]) -> str:
         headline = "❌ 未通过"
 
     lines: list[str] = [
-        "# 2027 开源村晚 · 投稿 PR 校验",
+        "# 2027 AI 村晚 · 投稿 PR 校验",
         "",
         f"**结果：{headline}**",
         "",

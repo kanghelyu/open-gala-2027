@@ -9,7 +9,7 @@
   "intake_opens_local": "2026-12-20 00:00:00 Asia/Shanghai",
   "cutoff_local": "2027-01-09 23:59:59 Asia/Shanghai",
   "review_start_local": "2027-01-10 00:00:00 Asia/Shanghai",
-  "terms_version": "1.0",
+  "terms_version": "1.1",
   "capacity": 120,
   "source_commit": null,
   "script": "scripts/freeze_intake.py",

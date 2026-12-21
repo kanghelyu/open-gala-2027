@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit a 4-hour playbill ledger for 2027 开源村晚.
+"""Audit a 4-hour playbill ledger for 2027 AI 村晚.
 
 This is an OFFLINE LEDGER AUDITOR, not the final-render QC. It verifies the JSON
 playbill arithmetic and policy constraints; it does not inspect media files,
@@ -46,8 +46,8 @@ MIN_SUBMITTED_SECONDS = 10800  # 3h; at least 75% of the 4h show must be submitt
 MAX_FILLER_SECONDS = 3600  # 60 min; at most 25% organizer-produced material.
 MIN_WORK_SECONDS = 30
 MAX_WORK_SECONDS = 900
-SCREENING_START_UTC = datetime(2027, 4, 1, 12, 0, 0, tzinfo=timezone.utc)  # 20:00 Asia/Shanghai
-SCREENING_START_LOCAL = "2027-04-01T20:00:00+08:00"
+SCREENING_START_UTC = datetime(2027, 2, 5, 12, 0, 0, tzinfo=timezone.utc)  # 20:00 Asia/Shanghai
+SCREENING_START_LOCAL = "2027-02-05T20:00:00+08:00"
 
 WORK_CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$")
 SEGMENT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$")
@@ -180,7 +180,7 @@ def audit_playbill(playbill: Any) -> dict[str, Any]:
         add(
             "too_few_works",
             "works",
-            f"4 小时完整版至少需要 {MIN_PROGRAMS} 个入选节目（当前 {works_count}）；低于最低可行规模时，应按 docs/PLAN.md 在 3/1 前公告缩短版或改期，不得用串场硬凑。",
+            f"4 小时完整版至少需要 {MIN_PROGRAMS} 个入选节目（当前 {works_count}）；低于最低可行规模时，应按 docs/PLAN.md 在 2/3 前公告缩短版或改期，不得用串场硬凑。",
         )
     expected_rank = 0
     for idx, work in enumerate(works_raw):
@@ -480,7 +480,7 @@ def audit_playbill(playbill: Any) -> dict[str, Any]:
 
 def _validate_screening_start(value: Any, add: Any) -> None:
     if not isinstance(value, str):
-        add("screening_start", "screening_start", "screening_start 必须是带时区的 ISO-8601 时间字符串，例如 2027-04-01T20:00:00+08:00。")
+        add("screening_start", "screening_start", "screening_start 必须是带时区的 ISO-8601 时间字符串，例如 2027-02-05T20:00:00+08:00。")
         return
     try:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -494,7 +494,7 @@ def _validate_screening_start(value: Any, add: Any) -> None:
         add(
             "screening_start",
             "screening_start",
-            "screening_start 必须表示 2027-04-01 20:00:00 Asia/Shanghai（2027-04-01T12:00:00Z）；如改期，须先按规则公告并更新播放单版本。",
+            "screening_start 必须表示 2027-02-05 20:00:00 Asia/Shanghai（2027-02-05T12:00:00Z）；如改期，须先按规则公告并更新播放单版本。",
         )
 
 
@@ -540,7 +540,7 @@ def build_edl(playbill: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="审计 2027 开源村晚 4 小时节目单 JSON 账本（离线；不检查媒体文件）。")
+    parser = argparse.ArgumentParser(description="审计 2027 AI 村晚 4 小时节目单 JSON 账本（离线；不检查媒体文件）。")
     parser.add_argument("playbill", help="节目单 JSON 文件路径")
     parser.add_argument("--edl", action="store_true", help="审计通过后输出派生 EDL CSV（stdout）")
     parser.add_argument("--json", action="store_true", help="输出机器可读 JSON 审计结果（默认）")

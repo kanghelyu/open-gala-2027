@@ -111,7 +111,7 @@ jobs:
       - name: Job summary
         run: |
           {
-            echo "## 2027 开源村晚 · 定时冻结 / 审计"
+            echo "## 2027 AI 村晚 · 定时冻结 / 审计"
             echo
             if [ -f review/freeze-manifest.json ]; then
               echo "- **已冻结**：队列与清单见 \`review/queue.json\`、\`review/freeze-manifest.json\`、\`review/STATUS.md\`。"

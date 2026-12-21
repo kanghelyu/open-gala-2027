@@ -1,4 +1,4 @@
-"""Offline tests for 2027 开源村晚 intake rules, freeze and audit logic.
+"""Offline tests for 2027 AI 村晚 intake rules, freeze and audit logic.
 
 Run: python -m unittest discover -s tests -v
 No test touches the network, git, or the user's system clock.
@@ -121,7 +121,7 @@ class SchemaAndRightsTests(unittest.TestCase):
         )
         self.assertTrue(result["ok"], result["errors"])
         self.assertEqual(result["entry"]["declared_duration_seconds"], 180)
-        self.assertEqual(result["entry"]["license"], "CC-BY-SA-4.0")
+        self.assertEqual(result["entry"]["license"], "MITNC-1.0")
         self.assertFalse(result["entry"]["excerpt_permission"])
         self.assertIsNone(result["entry"]["excerpt_length_seconds"])
         self.assertTrue(SUBMISSION_PATH_RE.fullmatch("submissions/your-github-login.yml"))
@@ -143,7 +143,8 @@ class SchemaAndRightsTests(unittest.TestCase):
         self.assert_invalid(make_entry("alice", version=2), "unsupported_version")
         self.assert_invalid(make_entry("alice", version="1"), "unsupported_version")
         self.assert_invalid(make_entry("alice", version=True), "unsupported_version")
-        self.assert_invalid(make_entry("alice", terms_version="1.1"), "unsupported_terms_version")
+        self.assert_invalid(make_entry("alice", terms_version="1.0"), "unsupported_terms_version")
+        self.assert_invalid(make_entry("alice", terms_version="1.2"), "unsupported_terms_version")
         self.assert_invalid(make_entry("alice", terms_version=1.0), "unsupported_terms_version")
 
     def test_unknown_key_and_missing_required(self):
@@ -820,7 +821,7 @@ def excerpt_playbill() -> dict:
     return {
         "schema_version": 1,
         "playbill_id": "open-gala-2027-test",
-        "screening_start": "2027-04-01T20:00:00+08:00",
+        "screening_start": "2027-02-05T20:00:00+08:00",
         "fps": 30,
         "target_seconds": 14400,
         "target_frames": 432000,
@@ -1008,13 +1009,13 @@ class PlaybillAuditTests(unittest.TestCase):
 
     def test_screening_start_must_be_20_00_shanghai(self):
         p = excerpt_playbill()
-        p["screening_start"] = "2027-04-01T20:00:00"  # naive
+        p["screening_start"] = "2027-02-05T20:00:00"  # naive
         self.assert_codes(audit_playbill(p), "screening_start")
         p2 = excerpt_playbill()
-        p2["screening_start"] = "2027-04-01T20:00:00Z"  # wrong instant (04:00 +08 next day)
+        p2["screening_start"] = "2027-02-05T20:00:00Z"  # wrong instant (04:00 +08 next day)
         self.assert_codes(audit_playbill(p2), "screening_start")
         p3 = excerpt_playbill()
-        p3["screening_start"] = "2027-04-01T12:00:00Z"  # same instant, UTC spelling accepted
+        p3["screening_start"] = "2027-02-05T12:00:00Z"  # same instant, UTC spelling accepted
         self.assertTrue(audit_playbill(p3)["ok"])
 
     def test_top_level_constants_and_unknown_fields(self):

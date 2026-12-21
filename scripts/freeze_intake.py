@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trusted freeze job for 2027 开源村晚.
+"""Trusted freeze job for 2027 AI 村晚.
 
 Run only from the default branch's trusted code (scheduled workflow or manual
 workflow_dispatch). It reads PR metadata through the GitHub REST API, fetches
@@ -444,7 +444,7 @@ def evaluate_intake(
         "intake_opens_local": "2026-12-20 00:00:00 Asia/Shanghai",
         "cutoff_local": "2027-01-09 23:59:59 Asia/Shanghai",
         "review_start_local": "2027-01-10 00:00:00 Asia/Shanghai",
-        "terms_version": "1.0",
+        "terms_version": "1.1",
         "capacity": CAPACITY,
         "source_commit": source_commit,
         "script": "scripts/freeze_intake.py",
@@ -469,7 +469,7 @@ def evaluate_intake(
         "queue_bytes": len(queue_bytes),
         "counts": counts,
         "capacity": CAPACITY,
-        "terms_version": "1.0",
+        "terms_version": "1.1",
         "source_commit": source_commit,
         "script": "scripts/freeze_intake.py",
         "script_version": SCRIPT_VERSION,
@@ -513,8 +513,8 @@ def render_status_md(queue: dict[str, Any], manifest: dict[str, Any], *, queue_p
         "## 下一步",
         "",
         "1. 三名评委按 [docs/REVIEW.md](../docs/REVIEW.md) 独立评审；评委只看匿名评审副本，不看本队列中的作者字段。",
-        "2. 2027-03-01 发布正式节目单与公开评分表。",
-        "3. 2027-04-01 20:00（Asia/Shanghai）线上放映；目标时长 4:00:00。",
+        "2. 2027-02-03 发布正式节目单与公开评分表。",
+        "3. 2027-02-05 20:00（Asia/Shanghai）线上放映；目标时长 4:00:00。",
         "4. 放映目标与补位规则见 [docs/BROADCAST.md](../docs/BROADCAST.md) 与 [TERMS.md](../TERMS.md)。",
         "",
         "## 数据文件",
@@ -804,7 +804,7 @@ def write_freeze_artifacts(
 
 def _print_summary(queue: dict[str, Any], manifest: dict[str, Any], *, dry_run: bool) -> None:
     c = queue["counts"]
-    print(("DRY-RUN · " if dry_run else "") + "2027 开源村晚 · 冻结结果")
+    print(("DRY-RUN · " if dry_run else "") + "2027 AI 村晚 · 冻结结果")
     print(f"repo: {queue['repo']}  frozen_at: {queue['frozen_at']}")
     print(f"收到 PR: {c['received_total']}；有效: {c['eligible_count']}；进入审核: {c['entered_review_count']}/{queue['capacity']}；候补: {c['waitlist_count']}；不合格: {c['invalid_count']}；逾期: {c['late_count']}")
     for rec in queue["entries"]:
@@ -817,7 +817,7 @@ def _print_summary(queue: dict[str, Any], manifest: dict[str, Any], *, dry_run: 
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="2027 开源村晚可信冻结脚本（默认只读检查；到点后写入 review/ 冻结产物）。")
+    parser = argparse.ArgumentParser(description="2027 AI 村晚可信冻结脚本（默认只读检查；到点后写入 review/ 冻结产物）。")
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY"), help="owner/name；默认读取 GITHUB_REPOSITORY")
     parser.add_argument("--now", default=None, help="模拟当前 UTC 时间（ISO-8601，结尾 Z）；仅用于测试/演练，不参与资格判断")
     parser.add_argument("--dry-run", action="store_true", help="抓取并计算，但绝不写文件；需要 --now（可模拟审核开始后）")

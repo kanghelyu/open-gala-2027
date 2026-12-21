@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢你关心 **2027 开源 AI 春晚（开源村晚）**。AI 当主创、让 AI 打下手、真人实拍/表演、混合制作都欢迎，用不用 AI 都不扣分。提交前请先读 [README](https://github.com/kanghelyu/open-gala-2027/blob/main/README.md)、[TERMS.md](https://github.com/kanghelyu/open-gala-2027/blob/main/TERMS.md) 和 [docs/RULES.md](https://github.com/kanghelyu/open-gala-2027/blob/main/docs/RULES.md)。
+        感谢你关心 **2027 AI 村晚**。AI 当主创、让 AI 打下手、真人实拍/表演、混合制作都欢迎，用不用 AI 都不扣分。提交前请先读 [README](https://github.com/kanghelyu/open-gala-2027/blob/main/README.md)、[TERMS.md](https://github.com/kanghelyu/open-gala-2027/blob/main/TERMS.md) 和 [docs/RULES.md](https://github.com/kanghelyu/open-gala-2027/blob/main/docs/RULES.md)。
 
         **这不是投稿入口。** 投稿请用仓库的 `Add file → Create new file` 新建 `submissions/<你的GitHub用户名>.yml` 并开 PR。
 

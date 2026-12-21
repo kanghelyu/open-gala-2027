@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pure PR classification for the 2027 开源村晚 intake freeze.
+"""Pure PR classification for the 2027 AI 村晚 intake freeze.
 
 No network and no clock access here: every verdict is a pure function of the
 GitHub API-shaped PR object, its files list, and explicit constants. Eligibility

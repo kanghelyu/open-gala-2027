@@ -1,6 +1,6 @@
 # 评分表字段说明（私有工作底稿 → 公开评分表）
 
-> 模板见 [scorecard-template.csv](scorecard-template.csv)（可导入表格软件）。**这是工作底稿格式**；对外发布的是 3/1 由主办方汇总、脱敏的公开评分表。流程与分档定义见 [docs/REVIEW.md](../docs/REVIEW.md)。
+> 模板见 [scorecard-template.csv](scorecard-template.csv)（可导入表格软件）。**这是工作底稿格式**；对外发布的是 2/3 由主办方汇总、脱敏的公开评分表。流程与分档定义见 [docs/REVIEW.md](../docs/REVIEW.md)。
 
 ## 私有底稿（每位评委一份；不公开身份对应关系）
 
@@ -9,7 +9,7 @@
 | 列 | 说明 |
 | --- | --- |
 | `work_code` | 匿名作品码，如 `W001`；不含作者/PR 信息 |
-| `judge_code` | `J1`/`J2`/`J3`/`J4`（候补）/`A1`（第四仲裁）；真实身份由协调人保密至 3/1 公开 |
+| `judge_code` | `J1`/`J2`/`J3`/`J4`（候补）/`A1`（第四仲裁）；真实身份由协调人保密至 2/3 公开 |
 | `role` | `judge` 或 `arbitrator` |
 | `round` | `initial`（三位初评）或 `arbitration`（第四仲裁） |
 | `conflict_declared` | `true` 表示已申报利益冲突；`false` 表示无已知冲突 |
@@ -47,11 +47,11 @@
 - 第 4 名仲裁人不得是已评该作品的 J1–J3，且须遵守同一回避规则；若无法找到合格仲裁人，公开说明并延期/调整，不私下降低标准。
 - 最终入选最多 40 件；未入选但已评审合格者进入 fallback 候选池（按名次），供母版失败/退出时递补；候补（waitlist）只在 1/11 18:00 前且独立评分开始前递补，二者不同。
 
-## 公开评分表字段（2027-03-01 发布）
+## 公开评分表字段（2027-02-03 发布）
 
 建议一行一件作品：`work_code`、`title`、`author_credit`（公布时）、`declared_duration`、`excerpt_permission`、`excerpt_length_seconds`、`judge_scores`（三位初评各维度分/总分，或汇总）、`arbitration_triggered`（bool）、`arbitration_reason`（`spread_ge_20` / `mandatory_flag` / 无）、`arbitrator_total`（若触发，公开维度分与总分）、`final_score`、`rank`（作品名次）、`status`（`selected`/`fallback`/`not_selected`/`withdrawn`/`disqualified`/`unresolved`）、`disqualifier_category`（如适用，不披露不必要的隐私）、`public_evidence_summary`（脱敏、证据性、避免人身攻击）、`notes`。
 另附：评委公开代号与简介、回避/替代记录、抽签记录（若有）、更正记录。不公开评委私人联系方式、投稿者私有邮箱、举报人信息、未同意的个人信息。
 
 ## 归档清单
 
-冻结产物、评分底稿、匿名副本与哈希、映射表（封存）、仲裁记录、回避记录、抽签记录、公开评分表历史版本、节目单与 EDL、QC 日志、公告与更正。至少保存至 2028-04-01。
+冻结产物、评分底稿、匿名副本与哈希、映射表（封存）、仲裁记录、回避记录、抽签记录、公开评分表历史版本、节目单与 EDL、QC 日志、公告与更正。至少保存至 2028-02-05。
