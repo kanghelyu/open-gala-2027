@@ -1,0 +1,28 @@
+# 维护者流程演练，不是正式节目投稿。验证后关闭 PR 并删除分支。
+version: 1
+terms_version: "1.1"
+title: "【维护者流程演练，不是投稿】自动校验彩排 2026-12-21"
+author:
+  github: "kanghelyu"
+  display: "开源村晚筹备组"
+declared_duration_seconds: 81
+video_url: "https://www.bilibili.com/video/BV1hUUfzsEcW/"
+download_url: ""
+language: "zh"
+license: "MITNC-1.0"
+original_work: true
+rights_affirmed: true
+no_unauthorized_third_party: true
+privacy_affirmed: true
+minors_appear: false
+guardian_consent: false
+ai_assisted:
+  used: true
+  tools: "MamboTTS、Video Studio"
+  details: "仅用于验证报名表校验链路的工作测试。"
+third_party_assets: []
+excerpt_permission: false
+excerpt_length_seconds: null
+content_notes: "这是维护者验证自动校验链路的测试 PR，不是节目投稿，验证后立即关闭，不会进入评审。"
+contact_email: ""
+contact_public: false
