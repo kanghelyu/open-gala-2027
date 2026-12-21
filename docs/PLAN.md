@@ -133,10 +133,10 @@
 | --- | --- | --- |
 | 表单校验 | `scripts/validate_entry.py`：严格 YAML、未知键、长度、https 公开地址静态检查、权利布尔、AI/素材披露、节选规则、文件名/作者一致性 | 链接真实可访问、视频可播性、权利证据、内容审核；首次真实 PR 的 Actions 行为复核 |
 | PR 校验 | `scripts/validate_pr.py` + `validate-pr.yml`：从 base 分支运行；只读 token；单文件/状态/作者；不执行 PR 代码；失败输出原因 | GitHub 上首次外部 fork PR 的 token/raw 读取实测（SOURCES 未核）；标签/回复由人决定 |
-| 冻结 | `scripts/classify_pr.py` + `scripts/freeze_intake.py` + `scheduled-review.yml`：只读 PR API，按 `created_at`、草稿/关闭/合并、单文件、作者、YAML 校验、去重、120 排序、候补；幂等；不改已冻结清单 | 2026-12-21 `workflow_dispatch` 预检成功（v1.3.0 的 run 50718072067，head `61aad30`；v1.2.0 的 run 50656409760，head `a5b7911`；详见 [LAUNCH.md](LAUNCH.md) §5.1）；真实截止线冻结仍待 2027-01-10；人为合并/关闭 PR 的处置；候补递补人工决定并公开记录 |
+| 冻结 | `scripts/classify_pr.py` + `scripts/freeze_intake.py` + `scheduled-review.yml`：只读 PR API，按 `created_at`、草稿/关闭/合并、单文件、作者、YAML 校验、去重、120 排序、候补；幂等；不改已冻结清单 | 2026-12-21 `workflow_dispatch` 预检成功（v1.3.1 的 run 50742906889，head `b598213`；v1.3.0 的 run 50718072067，head `61aad30`；v1.2.0 的 run 50656409760，head `a5b7911`；详见 [LAUNCH.md](LAUNCH.md) §5.1）；真实截止线冻结仍待 2027-01-10；人为合并/关闭 PR 的处置；候补递补人工决定并公开记录 |
 | 冻结后审计 | `scripts/audit_frozen.py --output-dir .`：离线只读校验 manifest/queue/STATUS 一致性与不变量；`audit_frozen.py --verify-current` 可在有 token 时只读拉取当前 PR 列表 | 无自动写“每日审计报告”；未自动识别所有冻结后事件/撤回（需人工在 Issue 记录）；没有自动复核匿名性 |
 | 4 小时账本 | `scripts/audit_duration.py <playbill.json>`：离线校验 14,400 秒/432,000 帧、≤40、每段帧数、完整/节选/补位规则、四幕、EDL 导出 | 实际媒体 ffprobe 帧数、响度、黑帧/错码 QC；母版转码；节目单录入/复核；真实排播算法仍要 op 按 BROADCAST §5.2 执行并填账本 |
-| 站点 | `site/` 静态页、本地倒计时（显式 +08:00）、尽力读取 raw `queue.json`；`pages.yml` | 2026-12-20 部署上线；2026-12-21 随 v1.3.0 重新部署（Pages run 50717926227，head `61aad30`），实际地址 <https://kanghelyu.org/open-gala-2027/>，线上核对含 81.0 秒新片、无二维码、AI 主创/真人欢迎 FAQ、MITNC-1.0 与最新 run 证据，详见 [LAUNCH.md](LAUNCH.md) §5.1；GitHub 不可达时队列更新失败属正常，以仓库为准；无可访问性专业审计 |
+| 站点 | `site/` 静态页、本地倒计时（显式 +08:00）、尽力读取 raw `queue.json`；`pages.yml` | 2026-12-20 部署上线；2026-12-21 随 v1.3.1 重新部署（Pages run 50742829775，head `b598213`），实际地址 <https://kanghelyu.org/open-gala-2027/>，线上核对含 81.0 秒新片、无二维码、AI 主创/真人欢迎 FAQ、MITNC-1.0 与最新 run 证据，详见 [LAUNCH.md](LAUNCH.md) §5.1；GitHub 不可达时队列更新失败属正常，以仓库为准；无可访问性专业审计 |
 | 评审 | **没有自动评分**；[REVIEW.md](REVIEW.md) 与评分表模板 | 全部评委、匿名化、回避、仲裁、公开、申诉由人完成 |
 | 排播/母版/直播 | **没有自动收母版、自动剪辑、自动直播** | 全部由播出 QC/发布负责人人工完成；ffmpeg 命令是计划与 QC 用，不是自动流水线 |
 

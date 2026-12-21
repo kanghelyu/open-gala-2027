@@ -3,7 +3,7 @@
 > 这份清单把 [PLAN.md](PLAN.md) 的原则变成可勾选的动作。适用版本：v1.3（2026-12-20 起草；2026-12-21 零点开审修订；同日上午改名「2027 AI 村晚」、重制 81.0 秒邀请函并改用 MITNC-1.0）。
 > 当前阶段：**征稿中（2026-12-20 起，至 2027-01-09 23:59:59 +08 截止）**。勾选框是待办模板，不代表已经完成。
 >
-> **上线补记（2026-12-21）**：公开仓库、GitHub Pages 与 **Release v1.3.0** 邀请函已上线。v1.3.0 把片名统一为「2027 AI 村晚」，把说明片重新配音并重剪为 81.0 秒「缺的不只是 AI，还有你」邀请函，讲清 AI 来整活、真人也欢迎、你出点子 AI 打下手；AI 当主创、AI 打下手、真人实拍/混合制作都欢迎。原创片尾曲《马上开席》（CC0-1.0）替代工具自带曲库，片尾与海报去掉二维码、改成纯文字 GitHub 仓库地址；代码、文档、投稿内容与成片统一用 MITNC-1.0（MIT + NO CLAUDE，source-available，非 OSI 认证）。开审时间仍为 2027-01-10 00:00（北京时间）。旧版 v1.2.0、v1.1.0、v1.0.0 已撤回。最新 Pages run 50717926227、截止前预检 run 50718072067（head `61aad30`）均成功，Release 资产回拉与线上内容见 [LAUNCH.md](LAUNCH.md) §5.1。下面已勾选项只表示有实测证据的步骤，**不代表团队、评委、播出或正式评审已经完成**。
+> **上线补记（2026-12-21）**：公开仓库、GitHub Pages 与 **Release v1.3.1** 邀请函已上线。v1.3.1 只换配乐与音轨，改用项目发起人提供的《Spring Festival Gallop》（原 MP3 的 ID3 注释带 `made with Suno`；不是本项目原创，不按 CC0 或 MITNC 授权），取原曲 29.227–110.227 秒成 81.000 秒；19 句曼波配音、7 场画面、字幕、时间线和海报不变。此前 v1.3.0 把片名统一为「2027 AI 村晚」，把说明片重新配音并重剪为 81.0 秒「缺的不只是 AI，还有你」邀请函，讲清 AI 来整活、真人也欢迎、你出点子 AI 打下手；AI 当主创、AI 打下手、真人实拍/混合制作都欢迎。片尾与海报去掉二维码、改成纯文字 GitHub 仓库地址；代码、文档、投稿内容与成片统一用 MITNC-1.0（MIT + NO CLAUDE，source-available，非 OSI 认证）。开审时间仍为 2027-01-10 00:00（北京时间）。旧版 v1.3.0、v1.2.0、v1.1.0、v1.0.0 已撤回。最新 Pages run 50742829775、截止前预检 run 50742906889（head `b598213`）均成功，Release 资产回拉与线上内容见 [LAUNCH.md](LAUNCH.md) §5.1。下面已勾选项只表示有实测证据的步骤，**不代表团队、评委、播出或正式评审已经完成**。
 
 ## 0. 先确认角色与底线
 
@@ -19,7 +19,7 @@
 
 - [x] 在 GitHub 仓库设置中启用 **Issues**、**Actions**、**Pages**（Pages 用 GitHub Actions 部署，与 [.github/workflows/pages.yml](../.github/workflows/pages.yml) 对应）；关闭自动合并（已核 `allow_auto_merge=false`、`has_issues=true`、`has_wiki=false`；不添加 automerge 工作流）。
 - [ ] 确认默认分支保护：至少禁止 force-push/删除 `main`；组织者之外不直接 push；投稿只走 PR。不要把投稿 PR 标成“已合并”。**2026-12-20 查询：main 尚未配置 branch protection，属待办。**
-- [x] GitHub Pages 由 push 自动触发并部署成功；访问 <https://kanghelyu.org/open-gala-2027/> 已核对 `v1.3.0` 邀请函链接、81.0 秒、`00:00` 审核时间、CTA 与资源（账号自定义域名使其从 `kanghelyu.github.io/open-gala-2027/` 跳转）；新部署 run 见 [LAUNCH.md](LAUNCH.md) §5.1，**站点已上线**。
+- [x] GitHub Pages 由 push 自动触发并部署成功；访问 <https://kanghelyu.org/open-gala-2027/> 已核对 `v1.3.1` 邀请函链接、81.0 秒、`00:00` 审核时间、CTA 与资源（账号自定义域名使其从 `kanghelyu.github.io/open-gala-2027/` 跳转）；新部署 run 见 [LAUNCH.md](LAUNCH.md) §5.1，**站点已上线**。
 - [ ] 用测试账号或自己的 fork 开一个真实草稿 PR，首次触发 `validate-pr` 并现场核对：从 base 分支运行、只读 token 能读取 PR 文件、坏表单会变红并写明原因；目前仅通过本地离线测试，尚无外部真实 PR。测试稿不要留在 `submissions/`。
 - [x] 确认 `scheduled-review.yml` 在 `main` 上可用；手动 `workflow_dispatch` 预检成功（见 [LAUNCH.md](LAUNCH.md) §5.1：所有步骤成功、截止前 no-op、没有提交冻结文件）；cron 为 `0 16 * * *`（北京时间 00:00），可在 Actions 页 `Run workflow` 手动触发。**首次按截止线的真实冻结仍待 2027-01-10，需检查定时运行并在失败/延迟时补跑。**
 - [ ] 建立内部记录（不公开的表格/文档）：评委候选与利益冲突、权利复核记录、母版交接清单、固定发布账号与备用设备。不要把评委私人联系方式放进仓库。

@@ -22,11 +22,11 @@
 
 ## 先看邀请函：缺的不只是 AI，还有你。
 
-[![观看 81 秒邀请函：缺的不只是 AI，还有你。](site/assets/film-poster.jpg)](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.0/open-gala-2027-call.mp4)
+[![观看 81 秒邀请函：缺的不只是 AI，还有你。](site/assets/film-poster.jpg)](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.1/open-gala-2027-call.mp4)
 
-**81.0 秒，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 8.7 MB，8.29 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.0/open-gala-2027-call.mp4) · [Release v1.3.0 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.3.0) · [在说明页直接看](https://kanghelyu.org/open-gala-2027/#film)
+**81.0 秒，曼波配音，正常语速，1920×1080 / 30fps，中文字幕已烧录。** [在线播放 / 下载 MP4（约 8.7 MB，8.29 MiB）](https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.1/open-gala-2027-call.mp4) · [Release v1.3.1 说明](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.3.1) · [在说明页直接看](https://kanghelyu.org/open-gala-2027/#film)
 
-> **v1.3.0（2026-12-21）**：片名统一为「2027 AI 村晚」，19 句、7 场、81.0 秒重新配音与剪辑；原创片尾曲《马上开席》替换自带曲目；片尾和海报去掉二维码，改成纯文字 GitHub 仓库地址；仓库许可统一为 MITNC-1.0。AI 来整活，真人也欢迎；你出点子，AI 打下手。旧版 v1.2.0 及更早版本已撤回。
+> **v1.3.1（2026-12-21）**：只换配乐与音轨——改用项目发起人提供的《Spring Festival Gallop》（原 MP3 的 ID3 注释带 `made with Suno`；不是本项目原创，不按 MITNC 或 CC0 授权）。取原曲 29.227–110.227 秒裁成 81.000 秒，不改调、不改速，人声时压低配乐；19 句曼波配音、7 场画面、字幕、海报和规则不变。v1.3.0 的片名统一为「2027 AI 村晚」、去二维码、许可统一 MITNC-1.0 等改动全部保留；旧版 v1.3.0 及更早版本已撤回。
 
 所以今年别光在评论区安排了。会写歌、会配音、会做动画，欢迎；自己拍的、演的、剪的，也欢迎。30 秒不嫌短，15 分钟不嫌长；把节目放上公开链接，来 GitHub 提个 PR。最多 **120 个有效 PR** 进入评审，最终 **40 个节目**一块儿凑一场 **4 小时（14,400 秒 = 432,000 帧）云春晚**。截止和评分这些硬规则片中只说人话版，完整条款在下面。本活动是独立线上村晚，与总台没有合作或授权关系。
 
@@ -47,7 +47,7 @@
 
 | 想了解 | 去哪 |
 | --- | --- |
-| 81 秒邀请函（19 句文字稿）、制作方案与上线记录 | [docs/LAUNCH.md](docs/LAUNCH.md) · [Release v1.3.0](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.3.0) |
+| 81 秒邀请函（19 句文字稿）、制作方案与上线记录 | [docs/LAUNCH.md](docs/LAUNCH.md) · [Release v1.3.1](https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.3.1) |
 | 完整规则、资格、撤回、更正 | [docs/RULES.md](docs/RULES.md) |
 | 法律条款（v1.1，2026-12-21 生效） | [TERMS.md](TERMS.md) |
 | 权利范围、许可说明 | [NOTICE.md](NOTICE.md) · [CONTENT-LICENSE.md](CONTENT-LICENSE.md) |
