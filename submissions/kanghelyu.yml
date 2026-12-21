@@ -1,6 +1,6 @@
 # 维护者流程演练，不是正式节目投稿。验证后关闭 PR 并删除分支。
 version: 1
-terms_version: "1.0"
+terms_version: "1.1"
 title: "【维护者流程演练，不是投稿】自动校验彩排 2026-12-21"
 author:
   github: "kanghelyu"
