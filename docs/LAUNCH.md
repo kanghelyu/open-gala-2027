@@ -8,8 +8,8 @@
 | --- | --- |
 | 公开仓库（交 PR 的地方） | <https://github.com/kanghelyu/open-gala-2027>（public；Issues 开启） |
 | 说明页（GitHub Pages，自定义域名） | <https://kanghelyu.org/open-gala-2027/>（`kanghelyu.github.io/open-gala-2027/` 自动跳转） |
-| 81.0 秒邀请函（Release 直链） | <https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.1/open-gala-2027-call.mp4> |
-| Release v1.3.1（当前公开版） | <https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.3.1> |
+| 81.0 秒邀请函（Release 直链） | <https://github.com/kanghelyu/open-gala-2027/releases/download/v1.3.2/open-gala-2027-call.mp4> |
+| Release v1.3.2（当前公开版） | <https://github.com/kanghelyu/open-gala-2027/releases/tag/v1.3.2> |
 | 征稿对象 | 用 AI 写歌、配音、动画、数字人，真人实拍/表演、混合制作，都欢迎；30–900 秒原创节目 |
 | 征稿窗口 | 2026-12-20 至 **2027-01-09 23:59:59 +08**（含此秒） |
 | 审核开始 / 冻结 | **2027-01-10 00:00 +08** 起首次成功的可信运行；此后新 PR 不再接收 |
@@ -17,7 +17,7 @@
 
 这是社区独立线上活动，**不是总台春晚，与央视/总台没有合作或授权关系**。2027-02-05 是除夕；我们把独立线上放映放在 2 月 5 日，并沿用 `open-gala-2027` 仓库名，不在片名、页面或宣传里借央视名义。
 
-> **版本说明：v1.3.1 是当前唯一公开的说明片版本。** v1.0.0（180 秒账本版）、v1.1.0（180 秒、修正 00:00 开审与缺卡）、v1.2.0（80.7 秒「开源 AI 春晚」版）和 v1.3.0（81.0 秒《马上开席》版）的 Release 与标签均已撤回。v1.3.0 回应两条反馈：片名统一为 **「2027 AI 村晚」**，不再把“开源”或“必须用 AI”当成参赛门槛——AI 来整活、真人也欢迎；全片 **81.0 秒、19 句、7 场**，逐句重新合成曼波配音并重剪；片尾、海报与说明页去掉二维码，改成纯文字 GitHub 仓库地址。v1.3.1 在 v1.3.0 基础上只换配乐与音轨：按项目发起人指定，改用其提供的《Spring Festival Gallop》（原 MP3 的 ID3 注释带 `made with Suno`，不是本项目原创，不按 MITNC 或 CC0 授权），由原曲 29.227–110.227 秒裁成 81.000 秒，并混在人声底下；画面、字幕、时间线、海报不变。
+> **版本说明：v1.3.2 是当前唯一公开的说明片版本。** v1.0.0（180 秒账本版）、v1.1.0（180 秒、修正 00:00 开审与缺卡）、v1.2.0（80.7 秒「开源 AI 春晚」版）、v1.3.0（81.0 秒《马上开席》版）和 v1.3.1（首次换用户提供配乐版）的 Release 与标签均已撤回。v1.3.0 回应两条反馈：片名统一为 **「2027 AI 村晚」**，不再把“开源”或“必须用 AI”当成参赛门槛——AI 来整活、真人也欢迎；全片 **81.0 秒、19 句、7 场**，逐句重新合成曼波配音并重剪；片尾、海报与说明页去掉二维码，改成纯文字 GitHub 仓库地址。v1.3.1 在 v1.3.0 基础上只换配乐与音轨：按项目发起人指定，改用其提供的《Spring Festival Gallop》（原 MP3 的 ID3 注释带 `made with Suno`，不是本项目原创，不按 MITNC 或 CC0 授权），由原曲 29.227–110.227 秒裁成 81.000 秒。v1.3.2 收到“音乐声音大一些，都听不到”的反馈后只重新混音：同一组 stem 复算，旧包络在说话时把伴奏压到比人声低 **20.71 dB**；新混音实测低 **11.49 dB**，伴奏提高 **9.22 dB**（句间由 15.03 dB 改为 9.01 dB）。画面、19 句曼波配音、字幕、时间线和海报均未改。旧版写成“低约 10.0 dB”的是混音目标值，不是当时实际电平，v1.3.2 已改正。
 
 ## 2. 可行性的四笔账
 
@@ -38,23 +38,23 @@
 - **GitHub 边界**：Git 推荐单文件 < 1 GB 健康线；50 MiB 有警告、100 MiB 被拒，网页上传单个文件 25 MiB；Release 每资产 < 2 GiB（一个 Release 最多 1000 个资产），不适合当 CDN；PR 附件视频免费额度很小，故不靠 PR 上传视频。公开仓库 Actions 定时任务可能延迟，60 天无活动可能停用。详见 [GITHUB-LIMITS.md](GITHUB-LIMITS.md) 与 [SOURCES.md](SOURCES.md)。
 - **安全**：不运行投稿代码、不使用 `pull_request_target` 跑不可信 PR；fork 工作流只读并有审批限制；冻结只读受信任的 `main`，向 PR 内容发请求但不执行它。
 
-## 3. 邀请函 v1.3.1：81.0 秒把话说明白
+## 3. 邀请函 v1.3.2：81.0 秒把话说明白
 
 ### 成片规格与资产
 
 | 项目 | 实测 |
 | --- | --- |
-| 文件 | `open-gala-2027-call.mp4`（Release v1.3.1 资产） |
-| 大小 | **8,689,787 字节**（约 8.29 MiB / 8.69 MB） |
-| SHA-256 | `c9cd956eddbfa64aa48a16a4681a74555abd568af6c525692e4874056afe6c74` |
+| 文件 | `open-gala-2027-call.mp4`（Release v1.3.2 资产） |
+| 大小 | **8,569,064 字节**（约 8.17 MiB / 8.57 MB） |
+| SHA-256 | `9781464b32455dee603d0e9b9279d65353fb2367c2b29d5a88012009a8219e39` |
 | 时长 / 画面 | **81.000000 秒**；1920×1080，30fps，2430 帧，H.264 yuv420p |
-| 编码 | H.264 视频 + AAC 48 kHz 双声道，总体约 858 kbps（视频约 657 kbps，音频约 192 kbps）；MP4 可直接在浏览器播放 |
+| 编码 | H.264 yuv420p 视频 + AAC 48 kHz 双声道，总体约 846 kbps；MP4 可直接在浏览器播放 |
 | 配音 | **MamboTTS v2.0.0（GPT-SoVITS）默认曼波音色**，`speed=1.0` 正常语速；19 个分句独立合成、按 SRT 时间轴对齐；没有二次变速 |
 | 字幕 | 19 条中文硬字幕已烧录，单行不超过 16 个汉字；时间轴与画面同步 |
 | 画面 | 7 场原创动态版面：钩子 / 欢迎（AI 整活 + 真人也欢迎）/ 题材不限 / 交表与活人评委 / 硬数字与截止 / 诚实披露 / 邀请函与纯文字仓库卡（无二维码）。暖纸色、红纸、青绿、墨紫、手绘图标；无外部视频素材、无央视台标/吉祥物/素材 |
-| 声音 | 曼波按句混入；配乐为项目发起人提供的《Spring Festival Gallop》：原 MP3 111.44 秒、48 kHz 立体声，ID3 注释带 `made with Suno`，文件 SHA-256 `a26c31576416df0ff49bf951435b4ead5fffdb8c8f4edd3ff0b4ed7e7aec5ffe`。取原曲 **29.227–110.227 秒**成 81.000 秒，不改调、不改速，淡入 0.18 秒、淡出 2.5 秒；混音实测人声 −19.16 dBFS、伴奏 −29.16 dBFS，语音间隙伴奏比人声低约 10.0 dB。成片综合响度 −17.5 LUFS，真峰值 −4.4 dBTP |
+| 声音 | 曼波按句混入；配乐为项目发起人提供的《Spring Festival Gallop》：原 MP3 111.44 秒、48 kHz 立体声，ID3 注释带 `made with Suno`，文件 SHA-256 `a26c31576416df0ff49bf951435b4ead5fffdb8c8f4edd3ff0b4ed7e7aec5ffe`。取原曲 **29.227–110.227 秒**成 81.000 秒，不改调、不改速，淡入 0.18 秒、淡出 2.5 秒。v1.3.2 用项目本地 `scripts/mix_gallop_audible.py` 重新混音：语音窗口目标比人声低 6.8 dB，避让包络 `DUCK=0.64 / MID=0.90 / NORMAL=0.95 / HIGH=1.0`，`DUCK_PRE=0.40s / RELEASE=0.65s / FADE_END=3.0s`。同一组 stem 实测：旧参数复算说话时人声 −18.49 dBFS、伴奏 −39.20 dBFS（低 **20.71 dB**）；新混音人声 −18.49 dBFS、伴奏 −29.98 dBFS（低 **11.49 dB**，伴奏提高 9.22 dB）；句间伴奏 −27.50 dBFS（低 **9.01 dB**；旧 15.03 dB）。成片综合响度 −17.7 LUFS、LRA 2.3 LU、真峰值 −4.0 dBTP |
 | 海报 | `open-gala-2027-poster.jpg`，1920×1080，**271,886 字节**，SHA-256 `5ed24fafba61b756f035ecc4a5b7451c40ce72d2897630c09bcb7937952cf9ac`；纯文字仓库地址，无二维码 |
-| 校验清单 | `SHA256SUMS.txt`（182 字节，两个资产各一行；文件自身 SHA-256 `4805d4f3e8d7c0b8f327063bad3a583549bde9e485cbb7876e809b25c72db160`） |
+| 校验清单 | `SHA256SUMS.txt`（182 字节，两个资产各一行；文件自身 SHA-256 `f4db7746f62109d4942c430a757d4d75e3b1637d1daf5044ceaca1dea856fc9a`） |
 
 完整口播以成片字幕和下列文稿为准；这是公开透明的制作记录，不是额外投稿材料。
 
@@ -104,28 +104,28 @@
 - **MamboTTS v2.0.0**：<https://github.com/Tsukimisaka/MamboTTS>，代码 MIT（Copyright 2026 Tsukimisaka）；底层 GPT-SoVITS MIT（Copyright 2024 RVC-Boss）。使用官方默认曼波音色、自带参考音频；未找到权重/参考音频的独立商用许可文件。公开发布、商业使用或平台分发前请自行复核授权与平台规则，不宣称「无版权限制」。
 - **FFmpeg**：本机 9.x 命令行编码；其许可证取决于构建选项（LGPL/GPL），我们不再分发 FFmpeg 二进制。
 - **Pillow**：MIT-CMU 风格许可，仅本机渲染使用。
-- **背景音乐**：**《Spring Festival Gallop》**，由项目发起人提供的本地 MP3（文件名 `Spring Festival Gallop.mp3`，2,750,623 字节，111.44 秒，48 kHz 立体声，约 197 kbps）。原文件 ID3/COMM 注释写有 `made with Suno`，并含 `created=2026-12-21T06:04:08Z` 等字段；**不是本项目原创，不按 CC0 或 MITNC 授权**。本机脚本 `scripts/build_gallop_bed.py` 只取原曲 **29.227–110.227 秒**（81.000 秒），首尾淡入 0.18 秒、淡出 2.5 秒，无变调、无变速；混音时对伴奏做自动避让人声，最终在语音间隙比人声低约 10.0 dB。原 MP3 未随 Release 或仓库分发，裁切后的伴奏只在本地 `work/bgm_gallop.wav`；成片包含该曲，公开再利用、二创或商用前请以提供者及 Suno 条款为准。原 MP3 SHA-256 `a26c31576416df0ff49bf951435b4ead5fffdb8c8f4edd3ff0b4ed7e7aec5ffe`；伴奏 WAV SHA-256 `c975f009a71c958a09faf0c12d8bb9d03ce77376ff241bd74b0ba30f2ca7c588`。
+- **背景音乐**：**《Spring Festival Gallop》**，由项目发起人提供的本地 MP3（文件名 `Spring Festival Gallop.mp3`，2,750,623 字节，111.44 秒，48 kHz 立体声，约 197 kbps）。原文件 ID3/COMM 注释写有 `made with Suno`，并含 `created=2026-12-21T06:04:08Z` 等字段；**不是本项目原创，不按 CC0 或 MITNC 授权**。本机脚本 `scripts/build_gallop_bed.py` 只取原曲 **29.227–110.227 秒**（81.000 秒），首尾淡入 0.18 秒、淡出 2.5 秒，无变调、无变速；v1.3.2 由 `scripts/mix_gallop_audible.py` 重混，同一组 stem 实测说话时伴奏比人声低 **11.49 dB**（旧参数复算 20.71 dB），句间低 **9.01 dB**（旧 15.03 dB），伴奏在说话时提高 **9.22 dB**。原 MP3 未随 Release 或仓库分发，裁切后的伴奏只在本地 `work/bgm_gallop.wav`；成片包含该曲，公开再利用、二创或商用前请以提供者及 Suno 条款为准。原 MP3 SHA-256 `a26c31576416df0ff49bf951435b4ead5fffdb8c8f4edd3ff0b4ed7e7aec5ffe`；伴奏 WAV SHA-256 `c975f009a71c958a09faf0c12d8bb9d03ce77376ff241bd74b0ba30f2ca7c588`。
 - **事实与观众意见**：片中未使用具体观众引语；项目调研与来源见 [SOURCES.md](SOURCES.md)。活动是独立社区线上活动，与央视/总台没有合作或授权关系。
 
 这不是法律意见；本仓库不把「工具开源」误写成「所有模型权重、参考音色、曲目都已获商用授权」。
 
 ## 5. 发布验证与已知限制
 
-- **预检**：v1.3.0 重剪后 `vs preflight --module scene.py --srt narration.srt --outdir work\qc\preflight5` 退出 0，`PREFLIGHT PASS`：7 个场景、19 条字幕全部 PASS、19 条语音全部在时间线中；132 个排版标注，0 个重叠、0 个过小、0 个偏离中心、0 个容器不合身、0 个 timid step；最后可闻语音结束 **80.52s**，最后字卡 80.82s 离开，16 个画面主张全部有口播对应。故事板 `work/qc/preflight5/storyboard.jpg` 已看过。v1.3.1 只换配乐音轨，场景、画面、19 句配音、字幕和时间线均未改。
+- **预检**：v1.3.0 重剪后 `vs preflight --module scene.py --srt narration.srt --outdir work\qc\preflight5` 退出 0，`PREFLIGHT PASS`：7 个场景、19 条字幕全部 PASS、19 条语音全部在时间线中；132 个排版标注，0 个重叠、0 个过小、0 个偏离中心、0 个容器不合身、0 个 timid step；最后可闻语音结束 **80.52s**，最后字卡 80.82s 离开，16 个画面主张全部有口播对应。故事板 `work/qc/preflight5/storyboard.jpg` 已看过。v1.3.1 只换配乐音轨，v1.3.2 只重新混音；场景、画面、19 句配音、字幕和时间线均未改。
 - **画面质检**：最终 `work/qc/frames_v13.jpg` 联系表（7 场 × 3 个时间点）与成片关键帧已逐张看过；钩子、欢迎（AI 整活 + 真人也欢迎）、题材不限、三步、硬数字、诚实披露、邀请函 7 场齐全，字幕与动画都显示。欢迎页图标圆圈与标签已拉开间距，爱心不再贴字；结尾卡为纯文字“GitHub 搜一下！／kanghelyu/open-gala-2027”，**没有二维码**。海报实际帧 `work/poster_v3.png` 已看，标题、仓库地址、日期与两行说明均在安全区内。无真人肖像、无未成年人素材、无央视素材。
-- **编码与混音质检（v1.3.1）**：`vs videogate --video work\final.mp4 --srt narration.srt --work work\qc\video_v14 --samples 24 --cues work\narration_cues.json` 退出 0、`VIDEOGATE PASS`：1920×1080 H.264 yuv420p + AAC 48 kHz 双声道，81.00s、约 8.69 MB、总体约 858 kbps，19 个 cue 窗口，最后语音结束 80.55s、片尾 0.45s；综合响度 **−17.5 LUFS**、LRA 2.5 LU、true peak **−4.4 dBTP**；伴奏在语音间隙比人声低 **10.0 dB**；抽样的 43 帧无黑帧，43 个不同字幕带。`vs qc --project .`、`vs subgate --project . --video work\final.mp4`、`vs flash work\final.mp4` 均退出 0（flash 最大单次面积 12.9%，无超阈值闪烁）。日志在 `work/qc/` 下（`preflight_5.log`、`qc_v14.log`、`videogate_v14.log`、`subgate_v14.log`、`flash_v14.log`），混音 `work/mix_v14.log`，画面渲染沿用 v1.3.0 的 `work/render_v13.log`。
+- **编码与混音质检（v1.3.2）**：`vs videogate --video work\final_v15.mp4 --srt narration.srt --work work\qc\video_v15 --samples 24 --cues work\narration_cues.json` 退出 0、`VIDEOGATE PASS`：1920×1080 H.264 yuv420p + AAC 48 kHz 双声道，81.00s、约 8.57 MB、总体约 846 kbps，19 个 cue 窗口，最后语音结束 80.55s、片尾 0.45s；综合响度 **−17.7 LUFS**、LRA 2.3 LU、true peak **−4.0 dBTP**；两路 stem 检查（没有 sidecar）实测人声 −18.5 dBFS、伴奏 −27.5 dBFS（9.0 dB under）；抽样 43 帧无全黑、43 个不同字幕带。同组 stem 的旧参数复算与新混音对比见 §3。`vs qc --project .`、`vs subgate --project . --video work\final_v15.mp4`、`vs flash work\final_v15.mp4` 均退出 0（flash 最大单次面积 13.5%，无超阈值闪烁）。日志在 `work/qc/`（`qc_v132.log`、`videogate_v132.log`、`subgate_v132.log`、`flash_v132.log`；对应命令使用 `work/final_v15.mp4`），混音 `work/mix_gallop_v132.log`；复算报告 `work/mix_gallop_report.json`、`work/mix_gallop_stock_baseline.json`。画面渲染沿用 v1.3.0 的 `work/render_v13.log`。
 - **字幕与转写**：19 条时间轴与画面/配音来自同一份 19 句文稿 `work/script_cues.json`；本版没有用 Whisper 的转写当作逐字通过证明。上一版用 `whisper-large-v3-turbo` 在 CPU 转写时，曼波口音会把“人均总导演”“AI 村晚”等听成同音错字，也把 PR 听错；因此**不声称 ASR 逐字准确**。关键日期、数值和条件在字幕、口播和画面中重复呈现；**未做真人盲听**，不声称听感完美。字幕以成片与本文文稿为准。
 - **自动化现实边界**：仓库离线测试覆盖校验/分类/冻结/账本；上线后仍需人工看真实 PR、评审、联络与播控。只有到 2027-02-03 发布正式节目单时，才知道最终时长能否达到 4:00:00。真实截止线冻结、cron 首次触发、评委招募与 2 月放映都还没发生。
 
-### 5.1 发布验证记录（2026-12-21，v1.3.1 配乐更新）
+### 5.1 发布验证记录（2026-12-21，v1.3.2 混音增强）
 
 - **本地测试**：`python -m unittest discover -s tests -q` 62 项全部通过（含 PR 文件名 Markdown/HTML 注入回归测试）；`compileall`、`node --check site/assets/app.js`、`git diff --check` 通过；`python scripts/audit_frozen.py --output-dir .` 输出“尚未冻结，本次定时运行不做任何修改”。**尚无外部真实 PR，`validate-pr` 的首次 live 运行仍待真实投稿验证。**
-- **仓库**：`kanghelyu/open-gala-2027` 为公开仓库，默认分支 `main`，已启用 Issues（Wiki、Discussions 关闭），`allow_auto_merge=false`。仓库默认 workflow 权限为 read-only；为让 `scheduled-review` 将来能推送冻结产物，已设为 write、禁止其批准 PR 审查，三个 workflow 内仍各自声明最小权限。**`main` 尚未配置 branch protection，是待办。** v1.3.0 的发布提交 `61aad30fd7b4f7ec299c09636186b4a834ee36e6` 留在历史；v1.3.1 的站内链接更新提交 `b598213d19ec3a15d11645f817a42ddbaaeb2135` 已推送 `origin/main`，README、LAUNCH、SOURCES 等文档更新随后提交到 `main`；`tag v1.3.1` 指向含本次配乐说明的发布提交。仓库描述与 topics 保持 AI 春晚、`ai-video`、`ai-creation`，homepage 指向线上说明页。
-- **Release v1.3.1**：`v1.3.1` 含 `open-gala-2027-call.mp4`（8,689,787 字节，SHA-256 `c9cd956eddbfa64aa48a16a4681a74555abd568af6c525692e4874056afe6c74`）、`open-gala-2027-poster.jpg`（271,886 字节，SHA-256 `5ed24fafba61b756f035ecc4a5b7451c40ce72d2897630c09bcb7937952cf9ac`）与 `SHA256SUMS.txt`（182 字节；文件自身 SHA-256 `4805d4f3e8d7c0b8f327063bad3a583549bde9e485cbb7876e809b25c72db160`）。2026-12-21 从公开 Release URL 重新下载三件资产：mp4、poster 的字节数与 SHA-256 均与本地一致，`SHA256SUMS.txt` 两行也完全一致。旧版 v1.3.0 的 Release 与标签已删除，v1.3.0 页面和下载 URL 实测返回 404；现在只有 v1.3.1 一个 Latest Release。
+- **仓库**：`kanghelyu/open-gala-2027` 为公开仓库，默认分支 `main`，已启用 Issues（Wiki、Discussions 关闭），`allow_auto_merge=false`。仓库默认 workflow 权限为 read-only；为让 `scheduled-review` 将来能推送冻结产物，已设为 write、禁止其批准 PR 审查，三个 workflow 内仍各自声明最小权限。**`main` 尚未配置 branch protection，是待办。** v1.3.0 的发布提交 `61aad30fd7b4f7ec299c09636186b4a834ee36e6`、v1.3.1 的 `b598213d19ec3a15d11645f817a42ddbaaeb2135` 留在历史（对应 Release 已撤回）；v1.3.2 的站点与链接更新提交 `ab013746793fb251636c95d788857e8f9e496703` 已推送 `origin/main`，`tag v1.3.2` 指向该提交；README 之外的本页等配套文档随后提交到 `main`。仓库描述与 topics 保持 AI 春晚、`ai-video`、`ai-creation`，homepage 指向线上说明页。
+- **Release v1.3.2**：`v1.3.2` 含 `open-gala-2027-call.mp4`（8,569,064 字节，SHA-256 `9781464b32455dee603d0e9b9279d65353fb2367c2b29d5a88012009a8219e39`）、`open-gala-2027-poster.jpg`（271,886 字节，SHA-256 `5ed24fafba61b756f035ecc4a5b7451c40ce72d2897630c09bcb7937952cf9ac`）与 `SHA256SUMS.txt`（182 字节；文件自身 SHA-256 `f4db7746f62109d4942c430a757d4d75e3b1637d1daf5044ceaca1dea856fc9a`）。2026-12-21 从公开 Release URL 重新下载三件资产：mp4、poster 的字节数与 SHA-256 均与本地一致，`SHA256SUMS.txt` 两行也完全一致。旧版 v1.3.1 的 Release 与标签已删除，v1.3.1 页面和下载 URL 实测返回 404；现在只有 v1.3.2 一个 Latest Release。
 - **00:00 开审口径与调度**：仓库 `scheduled-review.yml` 的 cron 为 `0 16 * * *` UTC（= Asia/Shanghai 每日 00:00）；截止线 2027-01-09 23:59:59 +08 后进入审核。DSH 会话定时提示为 2027-01-10 00:05 +08，只作辅助值守，不是自动审核依赖。
-- **Pages 新版本部署**：提交 `b598213` 的 Pages workflow run `50742829775` 完成且成功。线上首页 <https://kanghelyu.org/open-gala-2027/> 返回 HTTP 200，实测包含「2027 AI 村晚」「81.0 秒」「MITNC-1.0」「v1.3.1」「Spring Festival Gallop」「2027-01-10 00:00」及 FAQ「这是 AI 春晚，必须用 AI 吗？真人拍的行不行？」；不再含旧 `v1.3.0` 链接或《马上开席》文案；页面引用的 `assets/app.js`、`assets/style.css`、`assets/favicon.svg`、`assets/film-poster.jpg` 与 v1.3.1 Release 标签页均返回 HTTP 200。`https://kanghelyu.github.io/open-gala-2027/` 仍为账号自定义域名的别名。
-- **Actions 截止前预检**：在 `b598213` 上手动触发 `scheduled-review.yml`，run `50742906889`（workflow_dispatch）完成且成功；唯一 job「Freeze once, then audit」及全部步骤（可信默认分支 checkout、冻结幂等 no-op、审核前验证等）均成功。运行前后远端 `main` 均为 `b598213`，没有产生冻结提交。
-- **历史发布验证（v1.3.0，已撤回）**：v1.3.0 的 Pages run `50717926227` 与截止前预检 run `50718072067`（head `61aad30`）当时均成功；更早 v1.2.0 的 Pages run 50656273385、50656778488 与预检 50656409760（head `a5b7911`）只作为历史。曾被撤回的 v1.2.0 及更早版本同样不再提供公开下载。
+- **Pages 新版本部署**：提交 `ab01374` 的 Pages workflow run `50746417844` 完成且成功。线上首页 <https://kanghelyu.org/open-gala-2027/> 返回 HTTP 200，实测包含「2027 AI 村晚」「81.0 秒」「MITNC-1.0」「v1.3.2」「11.49 dB」「约 8.6 MB」「Spring Festival Gallop」「2027-01-10 00:00」及 FAQ「这是 AI 春晚，必须用 AI 吗？真人拍的行不行？」；不再含 `v1.3.1` 下载链接或《马上开席》文案；页面引用的 `assets/app.js`、`assets/style.css`、`assets/favicon.svg`、`assets/film-poster.jpg` 与 v1.3.2 Release 标签页均返回 HTTP 200。`https://kanghelyu.github.io/open-gala-2027/` 仍为账号自定义域名的别名。
+- **Actions 截止前预检**：在 `ab01374` 上手动触发 `scheduled-review.yml`，run `50746607909`（workflow_dispatch）完成且成功；唯一 job「Freeze once, then audit」及全部步骤（可信默认分支 checkout、冻结幂等 no-op、审核前验证等）均成功。运行前后远端 `main` 均为 `ab01374`，没有产生冻结提交。
+- **历史发布验证（已撤回版本）**：v1.3.1 的 Pages run `50742829775` 与截止前预检 run `50742906889`（head `b598213`）当时均成功；v1.3.0 的 Pages run `50717926227` 与预检 `50718072067`（head `61aad30`）、v1.2.0 的 Pages run `50656273385`、`50656778488` 与预检 `50656409760`（head `a5b7911`）只作为历史。曾被撤回的 v1.3.1、v1.3.0、v1.2.0 及更早版本同样不再提供公开下载。
 - **尚未完成/不可吹的部分**：分支保护、正式招募 3+1 评委与权利/播出团队、真实 PR 的 live 校验、2027-01-10 的实际定时冻结、4 小时节目与 2027-02-05 的放映都还没发生；本页只记录已测到的事实。
 
 > 一句话：**公开收，按时封，认真评，每秒算明白。缺的不只是 AI，还有你。**
@@ -138,4 +138,5 @@
 | v1.1.0 | 2026-12-21 00:24 将开审统一到 00:00，并修复三处画面提示卡；仍是 180 秒长账本。已撤回。 |
 | v1.2.0 | 80.7 秒「缺的不只是 AI，还有你」邀请函，19 句、7 场；片名仍为「开源 AI 春晚」，BGM 用 Video Studio 自带《午后》，片尾含仓库二维码。已撤回。 |
 | v1.3.0 | 已撤回：片名统一为「2027 AI 村晚」，81.0 秒、19 句、7 场，重新合成曼波配音并重剪；配乐为原创片尾曲《马上开席》（CC0-1.0）；片尾与海报去掉二维码，改为纯文字仓库地址；许可统一为 MITNC-1.0。 |
-| **v1.3.1** | **当前版**：只换配乐与音轨——改用项目发起人提供的《Spring Festival Gallop》（原文件 ID3 注释带 `made with Suno`；非本项目原创，不按 CC0/MITNC 授权），取原曲 29.227–110.227 秒成 81.000 秒，不改调、不改速，人声时压低伴奏；19 句曼波配音、7 场画面、字幕、海报与规则不变。v1.3.0 的改名、去二维码、MITNC-1.0 等改动保留。 |
+| v1.3.1 | 已撤回：首次换用项目发起人提供的《Spring Festival Gallop》（原文件 ID3 注释带 `made with Suno`；非本项目原创，不按 CC0/MITNC 授权），取原曲 29.227–110.227 秒成 81.000 秒；但旧避让人声包络把语音窗口的伴奏压到比人声低 20.71 dB，实际听着几乎没音乐。 |
+| **v1.3.2** | **当前版**：只重新混音——同一组 stem、同一首配乐，语音窗口伴奏由 20.71 dB 提高到 **11.49 dB** 下方（+9.22 dB），句间由 15.03 dB 改为 **9.01 dB**；成片 −17.7 LUFS、LRA 2.3 LU、真峰值 −4.0 dBTP。19 句曼波配音、7 场画面、字幕、时间线、无二维码海报与规则不变。 |
