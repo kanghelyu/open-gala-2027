@@ -4,7 +4,9 @@ name: Scheduled review — freeze intake & audit
 # runs, with the repository-scoped GITHUB_TOKEN. It never runs PR code and never
 # reads secrets from PRs.
 #
-# - Daily at 16:00 UTC (next day in UTC) = 00:00 Asia/Shanghai.
+# - Primary attempt at 16:00 UTC = 00:00 Asia/Shanghai, with backup attempts
+#   at 16:05, 16:15 and 16:30 UTC (00:05, 00:15, 00:30 +08). GitHub schedules
+#   are best-effort; once a freeze is committed, later runs only verify it.
 # - Before 2027-01-10 00:00 +08: the freeze script is a quiet no-op.
 # - At/after review start: the first successful run writes queue.json,
 #   freeze-manifest.json and STATUS.md and commits them once.
@@ -24,6 +26,9 @@ name: Scheduled review — freeze intake & audit
 on:
   schedule:
     - cron: "0 16 * * *"
+    - cron: "5 16 * * *"
+    - cron: "15 16 * * *"
+    - cron: "30 16 * * *"
   workflow_dispatch:
 
 permissions:
